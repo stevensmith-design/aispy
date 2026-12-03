@@ -5,11 +5,11 @@ pack runs from a single install. `product-review` calls them by name.
 
 | | |
 |---|---|
-| Source | Agentic Design Kit, `v2/skills/` |
+| Source | Agentic Design Kit, `stevensmith-design/agentic-design-kit`, `skills/` |
 | Version | 2.0.2 |
-| Commit | `5e006d8` (6 November 2026) |
+| Commit | `2266469` (4 December 2026, kit PR #15) |
 | Licence | MIT, see `LICENSE` and `NOTICE` in this folder |
-| Copied | 17 November 2026, byte-for-byte via `git archive` at that commit |
+| Copied | 4 December 2026, byte-for-byte via `git archive` at that commit |
 
 ## What was copied
 

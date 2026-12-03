@@ -4,6 +4,16 @@ Versions before 0.7.0 were private; their notes are kept here as the design hist
 reference review" is the senior designer's review the pack was built to replicate and is
 measured against.
 
+## Unreleased
+
+- `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `2266469` (kit #15; still 2.0.2), with `PROVENANCE.md` updated (source is now the public repo's `skills/`). Five files change, with no new steps:
+  - `ui-design-system/references/mode-create.md` (kit #12, #14): Create mode can make a page-scoped system for a single page or post when no system exists. Extract mode, which the review uses, is unchanged.
+  - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: every anti-slop ban names its positive move, and the AI-tell section gains a Substitutes table. New bans: violet as the default accent, stock imagery passed off as the client's own, drawn logo look-alikes, parallax text and scroll-jacking, and eight copy tells (invented proof, default cast, virtue words, two-fragment headings, quip closers, self-narration, template stories, stock lines).
+  - `ui-design-principles/references/quick-rules.md`: each ban line carries a short positive move, plus the new bans.
+  - `ui-design-principles/references/reference-intake.md`: a row for capture archives such as Inspo.
+
+  The mock is built after loading `ui-design-principles`, and Lens 1 and the distinctiveness review read the updated rules. A comparison run on Brolga is due before release, checking in particular that the copy tells don't produce false findings on the client's real copy.
+
 ## 0.8.12
 
 - `SKILL.md` Phase 2.2 (#46): a general "go ahead", "make the mock" or approval of the report doesn't approve the mock spec; the agent shows the table and asks. It builds without an answer only if the person said up front they won't be there, noted in the run log.
