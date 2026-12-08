@@ -6,10 +6,12 @@ measured against.
 
 ## Unreleased
 
-- `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `4d1c437` (kit #16), with `PROVENANCE.md` updated. Four files change, with no new steps:
-  - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: a new must-pass rule against deceptive patterns (sneaking, interface interference, obstruction, nagging, forced action, false urgency; leaving is as easy as joining), and form rules for defaults and for required fields whose reason isn't obvious.
+- `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `4d1c437` (kit #16), with `PROVENANCE.md` updated. Four files change, plus one sentence in `product-review` (no new steps):
+  - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: a new must-pass rule against deceptive patterns (sneaking, interface interference, obstruction, nagging, forced action, false urgency or social proof; leaving is as easy as joining), and form rules for defaults and for required fields whose reason isn't obvious.
   - `ui-design-principles/references/quick-rules.md`: one line for each of the above.
   - `design-refine/references/review/evaluate.md`: Lens 3 walks the core task (AIspy's key task) in the live render and names what's missing that this kind of page is expected to have. The existing limits on what the review does on a live site still apply.
+
+  - `product-review/SKILL.md` step 5: every lens gets the "Don't" rules, so a live walk stops before adding to cart, signing in, submitting a form or entering data; a count or timer that may be fake is a client question, not a finding.
 
   The rules reach Lens 1, the mock build and the `ui-design-review` checks on the report, IA analysis and mock; the walk reaches Lens 3. It shares the Brolga comparison run due for the sync below, which should also check that unverifiable claims (for example a stock count that may be fake) come out as client questions rather than findings, and that Lens 3's walk doesn't noticeably lengthen the review step. The kit's new false-positive filter is in `design-review`, which AIspy doesn't copy, and isn't added.
 

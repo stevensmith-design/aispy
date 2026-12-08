@@ -6,7 +6,7 @@ pack runs from a single install. `product-review` calls them by name.
 | | |
 |---|---|
 | Source | Agentic Design Kit, `stevensmith-design/agentic-design-kit`, `skills/` |
-| Version | 2.0.2 plus everything merged on `main` after it (kit #5–#16) |
+| Version | 2.0.2 plus everything merged on `main` after it (kit #5–#16, up to `4d1c437`) |
 | Commit | `4d1c437` (8 December 2026 UTC, kit PR #16) |
 | Licence | MIT, see `LICENSE` and `NOTICE` in this folder |
 | Copied | 8 December 2026, byte-for-byte via `git archive` at that commit |

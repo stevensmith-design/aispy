@@ -218,6 +218,10 @@ look for, with each lens's own categories):
 2. `ia-review`: structure, navigation, journeys, labels and task paths
 3. `design-refine`: whole-product critique: purpose and value, decision support, trust and brand feel
 
+Every lens also gets the "Don't" rules above: on the live site a walk stops before adding to
+cart, signing in, submitting a form or entering any data, and describes what would happen next
+instead. A count or timer that may be fake is a client question, not a finding.
+
 Each lens investigates everything in scope and reports all its findings, strongest first; the
 ranking is for the summary, not a limit on what gets looked at. For a localisation review, each
 lens also applies the checklist's market notes. If the person supplies their own review
