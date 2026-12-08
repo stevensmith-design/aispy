@@ -6,10 +6,10 @@ pack runs from a single install. `product-review` calls them by name.
 | | |
 |---|---|
 | Source | Agentic Design Kit, `stevensmith-design/agentic-design-kit`, `skills/` |
-| Version | 2.0.2 plus everything merged on `main` after it (kit #5–#15) |
-| Commit | `2266469` (3 December 2026 UTC, kit PR #15) |
+| Version | 2.0.2 plus everything merged on `main` after it (kit #5–#16) |
+| Commit | `4d1c437` (8 December 2026 UTC, kit PR #16) |
 | Licence | MIT, see `LICENSE` and `NOTICE` in this folder |
-| Copied | 4 December 2026, byte-for-byte via `git archive` at that commit |
+| Copied | 8 December 2026, byte-for-byte via `git archive` at that commit |
 
 ## What was copied
 
