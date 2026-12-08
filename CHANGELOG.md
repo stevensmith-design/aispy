@@ -6,6 +6,14 @@ measured against.
 
 ## Unreleased
 
+- `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `4d1c437` (kit #16), with `PROVENANCE.md` updated. Four files change, plus a short paragraph in `product-review` (no new steps):
+  - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: a new must-pass rule against deceptive patterns (sneaking, interface interference, obstruction, nagging, forced action, false urgency or social proof; leaving is as easy as joining), and form rules for defaults and for required fields whose reason isn't obvious.
+  - `ui-design-principles/references/quick-rules.md`: one line for each of the above.
+  - `design-refine/references/review/evaluate.md`: Lens 3 walks the core task (AIspy's key task) in the live render and names what's missing that this kind of page is expected to have. The existing limits on what the review does on a live site still apply.
+  - `product-review/SKILL.md` step 5: every lens gets the "Don't" rules, so a live walk stops before adding to cart, signing in, entering personal or payment data or sending a form (search, filters and option selectors are fine); a count or timer that may be fake is a client question, not a finding.
+
+  The rules reach Lens 1, the mock build and the `ui-design-review` checks on the report, IA analysis and mock; the walk reaches Lens 3. It shares the Brolga comparison run due for the sync below, which should also check that unverifiable claims (for example a stock count that may be fake) come out as client questions rather than findings, and that Lens 3's walk doesn't noticeably lengthen the review step. The kit's new false-positive filter is in `design-review`, which AIspy doesn't copy, and isn't added.
+
 - `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `2266469` (kit #15, merged 3 December 2026 UTC; `main` after 2.0.2), with `PROVENANCE.md` updated (source is now the public repo's `skills/`). Five files change, with no new steps:
   - `ui-design-system/references/mode-create.md` (kit #12, #14): Create mode can make a page-scoped system for a single page or post when no system exists. Extract mode, which the review uses, is unchanged.
   - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: every anti-slop ban names its positive move, and the AI-tell section gains a Substitutes table. New bans: violet as the default accent, stock imagery passed off as the client's own, drawn logo look-alikes, parallax text and scroll-jacking, and eight copy tells (invented proof, default cast, virtue words, two-fragment headings, quip closers, self-narration, template stories, stock lines).
