@@ -95,9 +95,9 @@ the capture helper's Playwright.
 
 | Folder | Needs | Install |
 |---|---|---|
-| `scripts/build/`, `scripts/checks/` | Node 22.23.5+ only | none |
-| `scripts/inventory/` | Node 22.23.5+; `--measure` also needs Playwright | none; for `--measure`, the `scripts/capture/` install |
-| `scripts/capture/` | Node 22.23.5+ and Playwright | `cd scripts/capture && npm install && npx playwright install chromium` |
+| `scripts/build/`, `scripts/checks/` | Node 22.24.0+ only | none |
+| `scripts/inventory/` | Node 22.24.0+; `--measure` also needs Playwright | none; for `--measure`, the `scripts/capture/` install |
+| `scripts/capture/` | Node 22.24.0+ and Playwright | `cd scripts/capture && npm install && npx playwright install chromium` |
 
 Asking Claude "Set up AIspy for my first review" runs the capture install for you. To run it by
 hand, see [Install](../README.md#install) in the README for the folder to run it in for each route.
