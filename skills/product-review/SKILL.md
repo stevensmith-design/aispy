@@ -74,7 +74,8 @@ Don't polish before the person has seen it.
 - **Files.** Work in one folder, `review/<product>-<date>/`, inside the folder the person connected
   (in a terminal session, the folder Claude was started in). If the product isn't settled at setup,
   name the folder from the site's URL and keep that name for the whole run. Keep a short
-  `run-log.md`: what ran, what didn't, which agents were started (with what input), the start and
+  `run-log.md`: the model the session ran on (and its effort level, if the session shows it), what
+  ran, what didn't, which agents were started (with what input), the start and
   end time of each phase (read from the clock when it happens, never estimated afterwards), and
   anything dropped between drafts, with the reason. **Before every stop and before the handover,
   the deliverables must be in that folder**, not only in your own workspace.
@@ -409,9 +410,9 @@ finding it answers, and why this design should work better.
      around the decision?) and `distinctiveness-review`
    - **facts:** every live value matches the capture or the live site, simulated values are
      labelled, and every marker links to the right finding
-   Save the outputs next to the mock, fix, and have the same agents re-check only what
-   they flagged. **If either file
-   is missing, the mock isn't ready.**
+   Save the three outputs next to the mock, fix, and have the same agents re-check only what
+   they flagged. **If any of the three is
+   missing, the mock isn't ready.**
 8. Put the files in the folder and **stop for the person's visual review.** Expect one round of
    feedback (about 20 min per iteration). Give them four points to check:
    - every marker links to a finding
