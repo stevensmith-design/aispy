@@ -107,7 +107,8 @@ real Japanese sites appear only as benchmarks.
 ## Install
 
 Requires [Claude Code](https://code.claude.com), in the terminal or the desktop app's Code tab,
-Node 22.24.0 or newer (24.24.0 on Node 24, 26.15.0 on Node 26), and Python 3 (for the design-system validator, `validate-tokens.py`).
+Node 22.24.0 or newer (on Node 24, 24.24.0 or newer; on Node 26, 26.15.0 or newer), and Python 3
+(for the design-system validator, `validate-tokens.py`).
 
 AIspy is designed for Claude Code, and that's where we recommend running it. It also works with
 other agents that can read skills, run commands and a browser, and start sub-agents, such as
