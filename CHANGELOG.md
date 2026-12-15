@@ -6,6 +6,14 @@ measured against.
 
 ## Unreleased
 
+- `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `5ebd72a` (kit #17, merged 15 December 2026 UTC), with `PROVENANCE.md` updated. No new steps:
+  - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: seven new AI-tell warning signs, each with what to do instead (tracked-caps labels, pills everywhere, near-black with one acid accent, hairline broadsheet, glyph punctuation such as middle-dot meta lines and arrows glued onto link text, imitation material, geometric crops of organic subjects). Three also get rows in the Substitutes table.
+  - `ui-design-principles/references/quick-rules.md`: the AI-tell line names the seven.
+  - `distinctiveness-review/references/gates.md`: six new judgement checks for the same tells.
+  - `ui-design-review/scripts/detect/`: a new advisory check, `glyph-punctuation` (two or more middle dots or bullets in one element; an arrow glyph glued to link or button text), with its test pages. An older test page now lists names with commas so it triggers only its own check.
+
+  The kit's other #17 changes (redesign depth and guards, first-screen check, brand values from real sources) are in `design-build`, `design-review` and `brand-to-system`, which AIspy doesn't copy. The mock already builds from the extracted system and the client's own assets, sits beside the current page and gets three independent checks. The rules reach the mock build, Lens 1, the `distinctiveness-review` of the mock, and the `ui-design-review` checks on the report, IA analysis and mock. The Brolga comparison run due for the syncs below should also check that `glyph-punctuation` and the new tells don't turn the client's own middle-dot meta lines or "→" links into findings when nothing else is wrong with them.
+
 - `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `4d1c437` (kit #16), with `PROVENANCE.md` updated. Four files change, plus a short paragraph in `product-review` (no new steps):
   - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: a new must-pass rule against deceptive patterns (sneaking, interface interference, obstruction, nagging, forced action, false urgency or social proof; leaving is as easy as joining), and form rules for defaults and for required fields whose reason isn't obvious.
   - `ui-design-principles/references/quick-rules.md`: one line for each of the above.
