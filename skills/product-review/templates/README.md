@@ -14,6 +14,7 @@ judge) and the brand (the client's tokens in `theme.css`).
 | `ia.html` | IA analysis |
 | `mock.html` | Mock shell: current, proposed and notes columns |
 | `index.html` | Package index, written last |
+| `layout-spec.md` | How the rendered documents look, in words: a reference for checking a render |
 
 All sample content is made up (a brand called Tidewell and two benchmarks that don't exist). It
 shows the form and the level of detail; none of it is a fact to reuse.
