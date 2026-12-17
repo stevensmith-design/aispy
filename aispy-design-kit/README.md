@@ -8,8 +8,7 @@ for you. You can also use these skills on their own, for example to review scree
 
 ## Skills
 
-- `ui-design-principles`: the UI rulebook (`references/rules.md`) and quick rules, loaded before
-  building or judging a screen.
+- `ui-design-principles`: the UI rulebook and quick rules, for building or judging a screen.
 - `ui-design-review`: reviews finished screens, screenshots or rendered HTML against the rulebook,
   including checks on the rendered page.
 - `ui-design-system`: extracts, creates or audits a product's design system.
@@ -31,12 +30,11 @@ without it, say the IA check wasn't run.
 
 ## Notes
 
-These skills are a copy of the Agentic Design Kit's, bundled for AIspy (see `PROVENANCE.md`).
-Where a skill mentions a script, that script is part of the full kit on GitHub and not of this
-edition: do the step by hand and say it was done by review, not by script.
+These skills are a copy of the Agentic Design Kit's, bundled for AIspy (see the provenance note in
+this plugin). Where a skill mentions a script, that script is part of the full kit on GitHub and
+not of this edition: do the step by hand and say it was done by review, not by script.
 
 Full kit and source: https://github.com/stevensmith-design/aispy-product-design-review.
 Issues: https://github.com/stevensmith-design/aispy-product-design-review/issues
 
-Made by Steven Smith. More at https://stevensmith.dev/aispy. MIT licence (see `LICENSE` and
-`NOTICE.md`).
+Made by Steven Smith. More at https://stevensmith.dev/aispy. MIT licence.
