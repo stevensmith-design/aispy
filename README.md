@@ -35,20 +35,20 @@ Step-by-step guide: https://stevensmith.dev/writing/ux-review-with-ai
 
 **From a clone or download** (nothing to install into Claude Code):
 
-1. **Get AIspy:** `git clone https://github.com/stevensmith-design/claude-code-ux-review.git`, or download the ZIP
-   from GitHub and rename the unzipped folder (`claude-code-ux-review-main`) to `claude-code-ux-review`. Open Claude Code in the
-   folder that contains `claude-code-ux-review` (your project, for example), or connect the `claude-code-ux-review` folder to a
+1. **Get AIspy:** `git clone https://github.com/stevensmith-design/aispy-product-design-review.git`, or download the ZIP
+   from GitHub and rename the unzipped folder (`aispy-product-design-review-main`) to `aispy-product-design-review`. Open Claude Code in the
+   folder that contains `aispy-product-design-review` (your project, for example), or connect the `aispy-product-design-review` folder to a
    session alongside your project.
 2. **Ask Claude:** "Set up AIspy for my first review". It installs the screenshot helper and tests
    a scripted browser; approve the install and browser commands when it asks.
-3. **Ask for a review:** "Use the AIspy kit in ./claude-code-ux-review to review https://example.com. Start
+3. **Ask for a review:** "Use the AIspy kit in ./aispy-product-design-review to review https://example.com. Start
    separate agents for the lenses and checks." With the folder connected separately, say "the
-   AIspy kit in the connected claude-code-ux-review folder".
+   AIspy kit in the connected aispy-product-design-review folder".
 
 **Or install it as a plugin:**
 
-1. **Get AIspy:** `/plugin marketplace add stevensmith-design/claude-code-ux-review`, then
-   `/plugin install aispy@aispy`. From a local copy: `/plugin marketplace add ./claude-code-ux-review`, then the
+1. **Get AIspy:** `/plugin marketplace add stevensmith-design/aispy-product-design-review`, then
+   `/plugin install aispy@aispy`. From a local copy: `/plugin marketplace add ./aispy-product-design-review`, then the
    same install command.
 2. **Ask Claude:** "Set up AIspy for my first review". It offers to install the screenshot helper
    and test the browser; say yes and approve the commands.
@@ -64,22 +64,22 @@ kit) and stops if anything fails. The manual commands are under [Install](#insta
 
 **クローンまたはダウンロードして使う**（Claude Code へのインストールは不要）
 
-1. **AIspy を入手する：** `git clone https://github.com/stevensmith-design/claude-code-ux-review.git` を実行するか、
-   GitHub から ZIP をダウンロードし、展開したフォルダ（`claude-code-ux-review-main`）の名前を `claude-code-ux-review` に変更します。
-   `claude-code-ux-review` が入っているフォルダ（作業中のプロジェクトなど）で Claude Code を開くか、`claude-code-ux-review`
+1. **AIspy を入手する：** `git clone https://github.com/stevensmith-design/aispy-product-design-review.git` を実行するか、
+   GitHub から ZIP をダウンロードし、展開したフォルダ（`aispy-product-design-review-main`）の名前を `aispy-product-design-review` に変更します。
+   `aispy-product-design-review` が入っているフォルダ（作業中のプロジェクトなど）で Claude Code を開くか、`aispy-product-design-review`
    フォルダをプロジェクトと一緒にセッションに接続します。
 2. **Claude に依頼する：**「AIspy の初回レビューの準備をして」。スクリーンショット用のツールを
    インストールし、ブラウザの自動操作をテストします。インストールやブラウザのコマンドの許可を
    求められたら承認してください。
-3. **レビューを依頼する：**「./claude-code-ux-review の AIspy キットで https://example.com をレビューして。
+3. **レビューを依頼する：**「./aispy-product-design-review の AIspy キットで https://example.com をレビューして。
    レビュー観点とチェックは別々のエージェントで実行して。」フォルダを別に接続している場合は
-   「接続した claude-code-ux-review フォルダの AIspy キットで」と伝えます。
+   「接続した aispy-product-design-review フォルダの AIspy キットで」と伝えます。
 
 **プラグインとしてインストールして使う**
 
-1. **AIspy を入手する：** `/plugin marketplace add stevensmith-design/claude-code-ux-review` を実行したあと、
+1. **AIspy を入手する：** `/plugin marketplace add stevensmith-design/aispy-product-design-review` を実行したあと、
    `/plugin install aispy@aispy` を実行します。ローカルのコピーから入れる場合は
-   `/plugin marketplace add ./claude-code-ux-review` のあと、同じインストールコマンドを実行します。
+   `/plugin marketplace add ./aispy-product-design-review` のあと、同じインストールコマンドを実行します。
 2. **Claude に依頼する：**「AIspy の初回レビューの準備をして」。スクリーンショット用のツールの
    インストールとブラウザのテストを提案してくるので、了承してコマンドを承認してください。
 3. **レビューを依頼する：**「AIspy キットで https://example.com をレビューして。レビュー観点と
@@ -120,15 +120,15 @@ AIspy installs into Claude Code as a skill pack. Either:
 **With Claude Code's `/plugin` command:**
 
 ```
-/plugin marketplace add stevensmith-design/claude-code-ux-review
+/plugin marketplace add stevensmith-design/aispy-product-design-review
 /plugin install aispy@aispy
 ```
 
 **Or from a clone**, starting Claude Code with it loaded:
 
 ```
-git clone https://github.com/stevensmith-design/claude-code-ux-review.git
-claude --plugin-dir ./claude-code-ux-review
+git clone https://github.com/stevensmith-design/aispy-product-design-review.git
+claude --plugin-dir ./aispy-product-design-review
 ```
 
 To keep it with a project, put the folder inside it and start Claude Code with `--plugin-dir` and
@@ -137,7 +137,7 @@ that path. Keep the folder whole: the skills find their scripts two folders up.
 Either way, eight skills become available: `product-review` and `review-scoping`, plus the six
 design-kit skills they call (`ui-design-system`, `ui-design-review`, `ia-review`, `design-refine`,
 `ui-design-principles`, `distinctiveness-review`). The design kit is bundled. To confirm AIspy is
-loaded, run `/plugin` (or `claude --plugin-dir ./claude-code-ux-review plugin details aispy`) and look for the
+loaded, run `/plugin` (or `claude --plugin-dir ./aispy-product-design-review plugin details aispy`) and look for the
 eight skills; tested, the bare names resolve to AIspy's copies even when other copies of the kit
 are installed.
 
@@ -147,9 +147,9 @@ are installed.
    it in the pack's `scripts/capture/` folder:
    - **From a clone**, in the folder where you ran `git clone`:
      ```
-     cd claude-code-ux-review/scripts/capture && npm install && npx playwright install chromium
+     cd aispy-product-design-review/scripts/capture && npm install && npx playwright install chromium
      ```
-   - **With `/plugin` from a local copy** (`/plugin marketplace add ./claude-code-ux-review`): as from a clone. The
+   - **With `/plugin` from a local copy** (`/plugin marketplace add ./aispy-product-design-review`): as from a clone. The
      plugin runs from that folder.
    - **With `/plugin` from GitHub**, in any folder. Claude Code keeps the plugin in a folder named
      after the installed version; this picks the newest installed version. Run it again after each
@@ -286,7 +286,7 @@ demonstrated gap, or when a run shows it beats the reference on quality or cost.
 ## Status
 
 0.8.12. See [CHANGELOG.md](CHANGELOG.md) for the history and the
-[open issues](https://github.com/stevensmith-design/claude-code-ux-review/issues) for what's next.
+[open issues](https://github.com/stevensmith-design/aispy-product-design-review/issues) for what's next.
 
 ## Licence
 

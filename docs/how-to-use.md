@@ -5,7 +5,7 @@ What to give the pack for each kind of product, what to say in the request, and 
 To get started, follow the [Quick start](../README.md#quick-start) in the README: get AIspy (a
 clone or download, or the `/plugin` install), ask Claude "Set up AIspy for my first review", then
 ask for the review. When the pack is a folder rather than an installed plugin, name it in the
-request ("Use the AIspy kit in ./claude-code-ux-review to review …").
+request ("Use the AIspy kit in ./aispy-product-design-review to review …").
 
 ## What to provide, by product type
 
