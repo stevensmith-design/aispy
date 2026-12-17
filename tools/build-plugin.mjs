@@ -247,12 +247,14 @@ const manifest = manifestFor(out, overlay, 'aispy-review');
 const manifestKit = manifestFor(outKit, overlayKit, 'aispy-design-kit');
 if (!(manifest.dependencies || []).some((d) => (d.name || d) === manifestKit.name)) throw new Error(`aispy-review's plugin.json must list ${manifestKit.name} under "dependencies"`);
 
-// 7. Limits: the only image is an icon, and each plugin's text stays under the directory's limit.
+// 7. Limits: the only image is the icon plugin.json names (a file name no text uses: the directory
+// counts any text that names it, even as a plain word, as pointing to an image), and each plugin's text stays under the directory's limit.
 const IMG = /\.(png|jpe?g|gif|webp|svg|ico)$/i;
 for (const [dir, label] of [[out, 'aispy-review'], [outKit, 'aispy-design-kit']]) {
   const files = walk(dir);
   const images = files.filter((f) => IMG.test(f)).map((f) => path.relative(dir, f));
-  if (images.some((i) => i !== '.claude-plugin/icon.png')) throw new Error(`${label}: images other than .claude-plugin/icon.png: ${images.join(', ')}`);
+  const iconPath = JSON.parse(fs.readFileSync(path.join(dir, '.claude-plugin/plugin.json'), 'utf8')).icon?.replace(/^\.\//, '');
+  if (images.some((i) => i !== iconPath)) throw new Error(`${label}: images other than its icon (${iconPath}): ${images.join(', ')}`);
   const bytes = files.filter((f) => !IMG.test(f)).reduce((n, f) => n + fs.statSync(f).size, 0);
   if (bytes > TEXT_LIMIT) throw new Error(`${label}: ${(bytes / 1024).toFixed(0)} KiB of text, over the directory's ${TEXT_LIMIT / 1024} KiB limit`);
   console.log(`${label}: ${files.length} files, ${(bytes / 1024).toFixed(0)} KiB of text (limit ${TEXT_LIMIT / 1024})`);
