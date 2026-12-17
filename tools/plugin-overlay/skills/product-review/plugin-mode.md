@@ -46,6 +46,11 @@ published example pages to compare; everything this skill does is set by this pl
 | `check-deliverable.mjs`, `check-mock.mjs` | `deliverable-checklist.md`, applied by a separate agent that didn't write the document. It reports each item as pass or fail with the evidence; fix and re-run until every required item passes |
 | `ui-design-review` rendered checks (`measure-padding`, `measure-contrast`, detector) | The same measurements done in the browser with JavaScript: rendered padding on all four sides of containers with a bottom-anchored child, and composited contrast of text over coloured or image backgrounds. A check you couldn't run is UNVERIFIED, never a pass |
 | `validate-tokens.py` | Check the declared contrast pairs and the type and spacing scale by reading `tokens.json`; record the pairs and their ratios |
+| `scripts/inventory/inventory.mjs` (`review-scoping` step 1) | With the browser tool, open `/sitemap.xml` (and any nested sitemaps), then open each URL in turn, politely. Record status, page type and a fingerprint of the section structure in `scoping/` as the step describes. If the sitemap is missing or the site blocks you, say so and use the step's fallback |
+| `scan.sh` (`ui-design-review` code scan) | Read the files in scope and look for the banned patterns in `references/code-review.md`. Report it as done by reading, not by script |
+| A skill's own `scripts/check-report.mjs` (design-refine, distinctiveness-review) | Check the report's shape by hand against the rules the skill states next to the command |
+| `folder-preflight.py` | Not needed: this plugin's skills are already loaded |
+| Any other `scripts/…` path | Full kit only. Do the step by hand where you can, and record in the run log that it was done by hand, not by script |
 
 ## What plugin mode costs
 

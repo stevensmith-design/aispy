@@ -1,6 +1,6 @@
 // Build the plugin-directory edition of AIspy (aispy-review/) from the kit in this repository.
 // Usage: node tools/build-plugin.mjs            rebuild aispy-review/
-//        node tools/build-plugin.mjs --check    exit 1 if aispy-review/ is out of date
+//        node tools/build-plugin.mjs --check    exit 1 if aispy-review/ is out of date (tracked files only)
 //
 // The root of this repository is the full kit (plugin "aispy", with scripts). The plugin
 // directory accepts only Markdown, text, JSON, YAML and images from unverified publishers, so its
@@ -25,9 +25,9 @@ const target = path.join(root, 'aispy-review');
 const check = process.argv.includes('--check');
 const out = check ? fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-review-')) : target;
 
-// 1. The kit's files (tracked, plus new files git doesn't ignore), in a temporary folder.
+// 1. The kit's files (tracked, plus new files git doesn't ignore; --check uses tracked files only), in a temporary folder.
 const src = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-src-'));
-const listed = execFileSync('git', ['-C', root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' })
+const listed = execFileSync('git', ['-C', root, 'ls-files', '-z', '--cached', ...(check ? [] : ['--others', '--exclude-standard'])], { encoding: 'utf8' })
   .split('\0').filter((f) => f && !/^(aispy-review|tools)\//.test(f) && fs.existsSync(path.join(root, f)));
 for (const f of listed) { fs.mkdirSync(path.dirname(path.join(src, f)), { recursive: true }); fs.copyFileSync(path.join(root, f), path.join(src, f)); }
 fs.rmSync(out, { recursive: true, force: true });
