@@ -40,6 +40,10 @@ for (const f of files) {
     if (ext === '.ico') warn(`${r}: .ico can't be read in full by the validator`);
     if (buf.includes(Buffer.from('PK\x03\x04', 'binary'))) err(`${r}: image looks like it holds a zip archive`);
     if (buf.length > 2 * 1024 * 1024) warn(`${r}: image over 2 MB`);
+    // The directory screens an image's bytes as text: by chance, compressed data can spell a
+    // download-and-run pattern (RUNTIME_FETCH_EXEC). Re-encode or resize the image if this fires.
+    const chance = buf.toString('latin1').match(/(curl|wget|iwr|irm|invoke|fetch|https?|s?ftp|scp|\bnc[\s-]|ncat|socat|bash|\bsh[\s|;-]|\|\s*sh|python|perl|eval|exec)/gi);
+    if (chance) err(`${r}: its bytes contain text that reads like a download or run command (${[...new Set(chance)].slice(0, 5).map((m) => JSON.stringify(m)).join(', ')}): re-encode or resize it`);
     continue;
   }
   if (!TEXT.has(ext) && !ALLOWED_NOEXT.has(base)) { err(`${r}: file type not accepted (Markdown, text, JSON, YAML or PNG/JPEG/GIF/WebP only)`); continue; }
