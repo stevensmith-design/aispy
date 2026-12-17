@@ -9,7 +9,7 @@
 //     into skills/<name>/; script steps replaced by a pointer to plugin-mode.md
 //   - templates: each .html/.css/.js becomes <file>.md with the exact source in one fenced block
 //   - examples: each document's markup as <doc>.html.md (embedded images removed). No images:
-//     templates/layout-spec.md describes how the documents look
+//     templates/layout-spec.md (from the overlay) describes how the documents look
 //   - tools/plugin-overlay/: this edition's own files (plugin-mode.md, the checklist, README,
 //     privacy note, icon) and its plugin.json fields (_manifest.json)
 // Edit the kit or the overlay, never aispy-review/, which is rebuilt from scratch.
@@ -144,6 +144,12 @@ for (const f of walk(overlay)) {
   if (path.basename(rel).startsWith('_') || path.basename(rel) === '.DS_Store') continue;
   write(O(rel), fs.readFileSync(f));
 }
+// The layout spec is this edition's own file (from the overlay); list it in the templates README.
+const tplReadme = O('skills/product-review/templates/README.md');
+const indexRow = '| `index.html` | Package index, written last |\n';
+const t = fs.readFileSync(tplReadme, 'utf8');
+if (!t.includes(indexRow)) console.warn('! templates/README.md: index.html row changed; add the layout-spec.md row by hand');
+write(tplReadme, t.replace(indexRow, `${indexRow}| \`layout-spec.md\` | How the rendered documents look, in words: a reference for checking a render |\n`));
 const skillPath = O('skills/product-review/SKILL.md');
 const pre = fs.readFileSync(path.join(overlay, 'skills/product-review/_preamble.md'), 'utf8');
 write(skillPath, fs.readFileSync(skillPath, 'utf8').replace(/^(---\n[\s\S]*?\n---\n)/, `$1${pre}`));
