@@ -5,14 +5,14 @@ commands and a browser, and start sub-agents, such as Codex.
 
 ## Codex
 
-Open Codex in the `claude-code-ux-review` folder. It reads `AGENTS.md` automatically, which sets up the review the
+Open Codex in the `aispy-product-design-review` folder. It reads `AGENTS.md` automatically, which sets up the review the
 way the kit expects. Then ask as you would in Claude Code:
 
 ```
 Use the AIspy kit to review https://example.com. Start separate agents for the lenses and checks.
 ```
 
-If you open Codex from a parent folder instead (your project, with `claude-code-ux-review/` inside it), add these
+If you open Codex from a parent folder instead (your project, with `aispy-product-design-review/` inside it), add these
 lines to your request:
 
 ```
