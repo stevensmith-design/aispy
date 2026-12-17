@@ -1,7 +1,7 @@
 // Local pre-check of the plugin folder against the plugin directory's rules for an unverified
 // publisher, as the validator reported them. It catches the mechanical ones before submitting;
 // the directory's validator is still the authority.
-// Usage: node tools/plugin-preflight.mjs [aispy-review]
+// Usage: node tools/plugin-preflight.mjs [aispy-review | aispy-design-kit]
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -21,7 +21,7 @@ const CMD = [
   /(^|`|\$\s*)(node|python3?|bash|sh|deno|bun)\s+[\w./<>-]+\.(mjs|cjs|js|ts|py|sh)\b/,
   /\bregistry\s*=|--registry\b|index-url/,
 ];
-const PLUGIN_FIELDS = new Set(['name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'icon', 'skills', 'commands', 'agents', 'supportUrl', 'documentationUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']);
+const PLUGIN_FIELDS = new Set(['name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'icon', 'skills', 'commands', 'agents', 'supportUrl', 'documentationUrl', 'privacyPolicyUrl', 'termsOfServiceUrl', 'dependencies']);
 
 let errors = 0; let warnings = 0;
 const err = (m) => { console.log(`✗ ${m}`); errors++; };
@@ -66,8 +66,10 @@ else {
   if (w !== h || w < 512 || w > 2048) err(`icon.png is ${w}×${h}: needs square, 512–2048 px`);
   if (b.length > 2 * 1024 * 1024) err('icon.png over 2 MB');
 }
+const textBytes = files.filter((f) => !IMG.has(path.extname(f).toLowerCase())).reduce((n, f) => n + fs.statSync(f).size, 0);
+if (textBytes > 500 * 1024) err(`${Math.round(textBytes / 1024)} KiB of text: the limit for an unverified publisher is 500 KiB (images don't count)`);
 if (fs.existsSync(path.join(dir, 'CLAUDE.md'))) warn('CLAUDE.md at the plugin root is not loaded: move what it says into a skill');
 if (!fs.existsSync(path.join(dir, 'skills'))) err('no skills/ folder');
 
-console.log(`\n${files.length} files · ${errors} error(s) · ${warnings} warning(s)`);
+console.log(`\n${files.length} files · ${Math.round(textBytes / 1024)} KiB of text · ${errors} error(s) · ${warnings} warning(s)`);
 process.exit(errors ? 1 : 0);

@@ -262,8 +262,9 @@ examples/mareo/       the reference review recreated on a fictional store (stand
 examples/brolga/      a complete multi-page example run (standard for layout and page design)
 docs/how-to-use.md    inputs by product type, and what to expect
 aispy-review/         the plugin-directory edition (Markdown only), generated: don't edit
-tools/                build-plugin.mjs (builds aispy-review/ from the kit), plugin-overlay/ (that
-                      edition's own files), plugin-preflight.mjs (the directory's rules, checked locally)
+aispy-design-kit/     its second plugin, the design skills aispy-review needs, generated: don't edit
+tools/                build-plugin.mjs (builds both from the kit), plugin-overlay*/ (each
+                      plugin's own files), plugin-preflight.mjs (the directory's rules, checked locally)
 ```
 
 ## How AIspy is designed

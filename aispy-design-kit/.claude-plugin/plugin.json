@@ -1,0 +1,25 @@
+{
+  "name": "aispy-design-kit",
+  "displayName": "AIspy design kit: UI design standards and reviews",
+  "version": "0.8.15",
+  "description": "The design standards behind AIspy reviews: UI design principles, UI review with a rendered check, design-system extraction, whole-product critique and an independent distinctiveness review. Required by aispy-review; also usable on its own.",
+  "author": {
+    "name": "Steven Smith",
+    "url": "https://stevensmith.dev"
+  },
+  "homepage": "https://stevensmith.dev/aispy?utm_source=claude-directory&utm_medium=plugin&utm_campaign=aispy-design-kit",
+  "repository": "https://github.com/stevensmith-design/aispy-product-design-review",
+  "license": "MIT",
+  "keywords": [
+    "ui-design",
+    "design-review",
+    "ui-review",
+    "design-system",
+    "accessibility",
+    "design-principles"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/stevensmith-design/aispy-product-design-review/issues",
+  "documentationUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-design-kit/README.md",
+  "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-design-kit/PRIVACY.md"
+}
