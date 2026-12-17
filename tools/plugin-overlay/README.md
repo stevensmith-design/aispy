@@ -13,7 +13,7 @@ the full kit, in Markdown only. It needs a browser tool that can set the viewpor
 JavaScript in the page and take screenshots.
 
 The full kit, with its capture and checking scripts, is on GitHub:
-https://github.com/stevensmith-design/claude-code-ux-review. If a checkout of it is in your workspace, this edition
+https://github.com/stevensmith-design/aispy-product-design-review. If a checkout of it is in your workspace, this edition
 uses its scripts.
 
 ## Use
@@ -48,7 +48,7 @@ index page and the final package.
   your changes, or say it's fine to go on.
 - **Full mode or plugin mode.** The run log says which. Full mode uses the scripts of a full kit
   checkout in your workspace; plugin mode does the same steps with your browser tool.
-- **Something else:** https://github.com/stevensmith-design/claude-code-ux-review/issues
+- **Something else:** https://github.com/stevensmith-design/aispy-product-design-review/issues
 
 ## Examples
 
@@ -57,7 +57,7 @@ held to. `examples/brolga/` is a full run's output on a fictional running-shoe b
 is included as its markup (`.html.md`), and `skills/product-review/templates/layout-spec.md`
 describes in words how every document looks, so a run needs no example images or web pages. To see
 them rendered yourself: Mareo at https://stevensmith.dev/aispy/example, and both packages' source at
-https://github.com/stevensmith-design/claude-code-ux-review/tree/main/examples.
+https://github.com/stevensmith-design/aispy-product-design-review/tree/main/examples.
 
 Made by Steven Smith. More at https://stevensmith.dev/aispy. MIT licence; the examples are CC BY 4.0
 (see each example's `LICENSE.md`).

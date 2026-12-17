@@ -14,7 +14,7 @@
     "accessibility"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "supportUrl": "https://github.com/stevensmith-design/claude-code-ux-review/issues",
-  "documentationUrl": "https://github.com/stevensmith-design/claude-code-ux-review/blob/main/aispy-review/README.md",
-  "privacyPolicyUrl": "https://github.com/stevensmith-design/claude-code-ux-review/blob/main/aispy-review/PRIVACY.md"
+  "supportUrl": "https://github.com/stevensmith-design/aispy-product-design-review/issues",
+  "documentationUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/README.md",
+  "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/PRIVACY.md"
 }

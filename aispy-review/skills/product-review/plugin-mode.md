@@ -13,7 +13,7 @@ it and `SKILL.md` differ, this file wins.
 - **Plugin mode** (otherwise). Follow `SKILL.md` with the substitutions below. Record "plugin mode"
   in the run log and in the report's method section. Never print install commands for the full
   kit; if the person asks, point them to the kit's README on GitHub
-  (https://github.com/stevensmith-design/claude-code-ux-review).
+  (https://github.com/stevensmith-design/aispy-product-design-review).
 
 ## Where things are
 

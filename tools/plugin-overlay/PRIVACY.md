@@ -9,4 +9,4 @@ A review runs in your own Claude session. During it, Claude visits the site you 
 and the benchmark sites it researches, through the browser and search tools in your session. The
 captures, notes and documents it makes are saved only in the folder you choose.
 
-Questions: https://github.com/stevensmith-design/claude-code-ux-review/issues
+Questions: https://github.com/stevensmith-design/aispy-product-design-review/issues
