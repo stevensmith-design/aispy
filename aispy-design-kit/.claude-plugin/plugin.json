@@ -18,6 +18,7 @@
     "accessibility",
     "design-principles"
   ],
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/stevensmith-design/aispy-product-design-review/issues",
   "documentationUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-design-kit/README.md",
   "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-design-kit/PRIVACY.md"
