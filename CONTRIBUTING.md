@@ -20,11 +20,12 @@ Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 - `node scripts/checks/check-deliverable.mjs <file>` for every HTML file in `examples/mareo/` and
   `examples/brolga/`.
 - All six `skills/design-kit/*/tests/run.sh`, when anything under `skills/design-kit/` changed.
-- `node tools/build-plugin.mjs --check`. If it says `aispy-review/` is out of date, run
-  `node tools/build-plugin.mjs` and commit the result with your change. `aispy-review/` is the
-  plugin-directory edition, generated from `skills/`, `examples/` and `tools/plugin-overlay/`: never
-  edit it by hand. After a rebuild, also run `node tools/plugin-preflight.mjs` and
-  `claude plugin validate ./aispy-review`.
+- `node tools/build-plugin.mjs --check`. If it says `aispy-review/` or `aispy-design-kit/` is out
+  of date, run `node tools/build-plugin.mjs` and commit the result with your change. The two
+  folders are the plugin-directory edition, generated from `skills/`, `examples/` and
+  `tools/plugin-overlay*/`: never edit them by hand. Each must stay under the directory's 500 KiB of
+  text; the build stops if one doesn't. After a rebuild, also run `node tools/plugin-preflight.mjs
+  <folder>` and `claude plugin validate ./<folder>` for each.
 
 ## Changes must not make reviews worse
 

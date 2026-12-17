@@ -8,9 +8,15 @@ researches the market and benchmarks, runs three independent review lenses, and 
 report, an IA analysis, a current-vs-proposed mock of the key screen and an index page, all styled
 in the reviewed product's own design system.
 
-This is the plugin-directory edition. It holds the same skills, templates and reference examples as
-the full kit, in Markdown only. It needs a browser tool that can set the viewport, run
-JavaScript in the page and take screenshots.
+This is the plugin-directory edition, in Markdown only. It comes as two plugins:
+
+- **aispy-review** (this one): the review workflow, scoping, the IA review, the templates and the
+  reference examples.
+- **aispy-design-kit**: the design skills the review calls, which hold its design standards.
+  Installing aispy-review installs it too; if it's missing, the review says so and stops. In
+  claude.ai, enable both.
+
+It needs a browser tool that can set the viewport, run JavaScript in the page and take screenshots.
 
 The full kit, with its capture and checking scripts, is on GitHub:
 https://github.com/stevensmith-design/aispy-product-design-review. If a checkout of it is in your workspace, this edition
@@ -38,6 +44,8 @@ index page and the final package.
 
 ## Troubleshooting
 
+- **It says it needs the design kit.** Install or enable the `aispy-design-kit` plugin, then ask
+  again.
 - **It stops at the setup check.** A review needs a browser tool that can set the viewport, run
   JavaScript in the page and save screenshots (for example Claude in Chrome or a Playwright MCP
   server), and your OK to start separate agents for its independent review lenses. Connect the
@@ -52,10 +60,12 @@ index page and the final package.
 
 ## Examples
 
-`examples/mareo/` is the reference review recreated on a fictional store: the standard every run is
-held to. `examples/brolga/` is a full run's output on a fictional running-shoe brand. Each document
-is included as its markup (`.html.md`), and `skills/product-review/templates/layout-spec.md`
-describes in words how every document looks, so a run needs no example images or web pages. To see
+Two fictional packages set the standard. To stay within the directory's size limit this edition
+carries part of each: from `examples/brolga/` (a full run's output on a fictional running-shoe
+brand) the index, review report and IA analysis, and from `examples/mareo/` (the reference review
+recreated on a fictional store) the mock and its spec. Each is included as its markup
+(`.html.md`), and `skills/product-review/templates/layout-spec.md` describes in words how every
+document looks, so a run needs no example images or web pages. To see
 them rendered yourself: Mareo at https://stevensmith.dev/aispy/example, and both packages' source at
 https://github.com/stevensmith-design/aispy-product-design-review/tree/main/examples.
 

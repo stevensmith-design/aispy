@@ -1,6 +1,11 @@
-// Build the plugin-directory edition of AIspy (aispy-review/) from the kit in this repository.
-// Usage: node tools/build-plugin.mjs            rebuild aispy-review/
-//        node tools/build-plugin.mjs --check    exit 1 if aispy-review/ is out of date (tracked files only)
+// Build the plugin-directory edition of AIspy from the kit in this repository, as two plugins:
+//   aispy-review/      the review workflow (product-review, review-scoping, ia-review), a chosen
+//                      set of example documents, and a dependency on aispy-design-kit
+//   aispy-design-kit/  the design-kit skills the review calls (the design standards)
+// Two plugins because the directory takes at most 500 KiB of text per plugin from an unverified
+// publisher, and the whole edition is over that.
+// Usage: node tools/build-plugin.mjs            rebuild both folders
+//        node tools/build-plugin.mjs --check    exit 1 if either is out of date (tracked files only)
 //
 // The root of this repository is the full kit (plugin "aispy", with scripts). The plugin
 // directory accepts only Markdown, text, JSON, YAML and images from unverified publishers, so its
@@ -8,11 +13,13 @@
 //   - skills: every .md (tests, evals, scripts and fixtures left out); design-kit skills flattened
 //     into skills/<name>/; script steps replaced by a pointer to plugin-mode.md
 //   - templates: each .html/.css/.js becomes <file>.md with the exact source in one fenced block
-//   - examples: each document's markup as <doc>.html.md (embedded images removed). No images:
-//     templates/layout-spec.md (from the overlay) describes how the documents look
-//   - tools/plugin-overlay/: this edition's own files (plugin-mode.md, the checklist, README,
+//   - examples: only the documents in EXAMPLES, each as <doc>.html.md with its embedded images,
+//     CSS and scripts removed (they are the templates). No images: templates/layout-spec.md (from
+//     the overlay) describes how the documents look
+//   - tools/plugin-overlay/: aispy-review's own files (plugin-mode.md, the checklist, README,
 //     privacy note, icon) and its plugin.json fields (_manifest.json)
-// Edit the kit or the overlay, never aispy-review/, which is rebuilt from scratch.
+//   - tools/plugin-overlay-design-kit/: the same for aispy-design-kit
+// Edit the kit or the overlays, never the two plugin folders, which are rebuilt from scratch.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -21,17 +28,30 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const overlay = path.join(root, 'tools/plugin-overlay');
+const overlayKit = path.join(root, 'tools/plugin-overlay-design-kit');
 const target = path.join(root, 'aispy-review');
+const targetKit = path.join(root, 'aispy-design-kit');
 const check = process.argv.includes('--check');
-const out = check ? fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-review-')) : target;
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-review-'));
+const outKit = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-design-kit-'));
+// The design-kit skills that go to aispy-design-kit (ia-review stays with the review: it is one of
+// its lenses, and the design kit has no room for it under the size limit).
+const KIT_SKILLS = ['ui-design-principles', 'ui-design-review', 'ui-design-system', 'design-refine', 'distinctiveness-review', 'design-build'];
+// The examples this edition carries (the full set is over the size limit): Brolga's review pages,
+// the standard for how the index, report and IA analysis look and read, and Mareo's mock, the
+// standard for the mock.
+const EXAMPLES = {
+  brolga: ['index.html', 'brolga-jp-localisation-review.html', 'brolga-jp-ia-analysis.html', 'README.md', 'LICENSE.md'],
+  mareo: ['mareo-jp-mock-pdp-mobile.html', 'mock-spec.md', 'README.md', 'LICENSE.md'],
+};
+const GH = 'https://github.com/stevensmith-design/aispy-product-design-review/tree/main/examples';
+const TEXT_LIMIT = 500 * 1024;
 
 // 1. The kit's files (tracked, plus new files git doesn't ignore; --check uses tracked files only), in a temporary folder.
 const src = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-src-'));
 const listed = execFileSync('git', ['-C', root, 'ls-files', '-z', '--cached', ...(check ? [] : ['--others', '--exclude-standard'])], { encoding: 'utf8' })
-  .split('\0').filter((f) => f && !/^(aispy-review|tools)\//.test(f) && fs.existsSync(path.join(root, f)));
+  .split('\0').filter((f) => f && !/^(aispy-review|aispy-design-kit|tools)\//.test(f) && fs.existsSync(path.join(root, f)));
 for (const f of listed) { fs.mkdirSync(path.dirname(path.join(src, f)), { recursive: true }); fs.copyFileSync(path.join(root, f), path.join(src, f)); }
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
 const S = (...p) => path.join(src, ...p);
 const O = (...p) => path.join(out, ...p);
 const write = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
@@ -118,23 +138,34 @@ for (const n of ['LICENSE', 'NOTICE', 'PROVENANCE.md']) {
 }
 fs.copyFileSync(S('LICENSE'), O('LICENSE'));
 
-// 3. Examples: markup as Markdown; the folder's own .md and .json files as they are. No images.
+// 3. Examples: only those in EXAMPLES. Markup as Markdown, without the embedded images, CSS and
+// scripts (the CSS is templates/base.css plus the brand's theme.css; the script is templates/lang.js).
 const SPEC = 'skills/product-review/templates/layout-spec.md';
-for (const pkg of ['mareo', 'brolga']) {
-  const dir = S('examples', pkg);
-  if (!fs.existsSync(dir)) continue;
-  for (const f of walk(dir)) {
-    const rel = path.relative(dir, f);
+for (const [pkg, files] of Object.entries(EXAMPLES)) {
+  const kept = files.filter((r) => r.endsWith('.html')).map((r) => `\`${r}\``).join(', ');
+  for (const rel of files) {
+    const f = S('examples', pkg, rel);
+    if (!fs.existsSync(f)) throw new Error(`examples/${pkg}/${rel} is listed in EXAMPLES but not in the kit`);
     const ext = path.extname(f);
-    if (rel.startsWith('site/')) continue; // the fictional store itself: not needed to judge a review
     // An image embed becomes its alt text (the image isn't shipped; no image path).
     const text = (t) => t.replace(/!\[([^\]]*)\]\([^)]*\)/g, `$1 (image not included in this edition; see \`${SPEC}\`)`);
+    if (rel === 'README.md') {
+      // A short note in place of the package README, which describes files this edition leaves out.
+      const title = (fs.readFileSync(f, 'utf8').match(/^# .*$/m) || [`# ${pkg}`])[0];
+      write(O('examples', pkg, rel), `${title}\n\nThis edition carries only ${kept} from this package (as \`.html.md\`, with \`${files.filter((r) => r.endsWith('.md') && r !== 'README.md').join('`, `')}\`). \`skills/product-review/plugin-mode.md\` says what each is the standard for. The whole package, with its README, is on GitHub: ${GH}/${pkg}\n`);
+      continue;
+    }
     if (ext === '.md' || ext === '.json') { write(O('examples', pkg, rel), text(fs.readFileSync(f, 'utf8'))); continue; }
-    if (ext !== '.html') continue;
     const html = fs.readFileSync(f, 'utf8')
       .replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, 'data:,')
-      .replace(/<script>window\.__IMG=\{[\s\S]*?\};<\/script>/, '<!-- embedded images removed -->');
-    write(O('examples', pkg, `${rel}.md`), wrap(rel, `The markup and text of \`examples/${pkg}/${rel}\`, with its embedded images removed. How it renders: \`${SPEC}\`.`, html, ext));
+      .replace(/<script>window\.__IMG=\{[\s\S]*?\};<\/script>/, '<!-- embedded images removed -->')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '<style>/* removed in this edition: templates/base.css and this brand\'s theme.css */</style>')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '<script>/* removed in this edition: templates/lang.js */</script>')
+      // HTML comments and indentation, to stay under the size limit: the markup itself is unchanged.
+      .replace(/<!--(?! embedded images removed)[\s\S]*?-->/g, '')
+      .replace(/^[ \t]+/gm, '')
+      .replace(/\n{3,}/g, '\n\n');
+    write(O('examples', pkg, `${rel}.md`), wrap(rel, `The markup and text of \`examples/${pkg}/${rel}\`, with its embedded images, CSS and scripts removed. How it renders: \`${SPEC}\`.`, html, ext));
   }
 }
 
@@ -157,28 +188,63 @@ if (runRules.length) {
   fs.appendFileSync(O('skills/product-review/plugin-mode.md'), `\n## Run rules\n\nFrom the full kit's agent instructions, which a plugin doesn't load:\n\n${runRules.join('\n')}\n`);
 }
 
-// 5. plugin.json: the kit's fields this edition uses, then its own from _manifest.json (name,
-// displayName, version, homepage, keywords, icon, support/documentation/privacy links).
-const kit = JSON.parse(fs.readFileSync(S('.claude-plugin/plugin.json'), 'utf8'));
-const own = JSON.parse(fs.readFileSync(path.join(overlay, '_manifest.json'), 'utf8'));
-const { name, displayName, ...rest } = { name: kit.name, description: kit.description, author: kit.author, homepage: kit.homepage, repository: kit.repository, license: kit.license, keywords: kit.keywords, ...own, version: own.version || kit.version };
-const manifest = { name, displayName, version: rest.version, ...rest };
-write(O('.claude-plugin/plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-const cmp = (a, b) => a.split('.').map(Number).reduce((r, x, i) => r || x - Number(b.split('.')[i]), 0);
-if (own.version && cmp(kit.version, own.version) >= 0) console.warn(`! the kit (${kit.version}) has caught up with this edition's version override (${own.version}): remove "version" from tools/plugin-overlay/_manifest.json`);
-write(O('BUILD.md'), `# Build\n\nGenerated from the AIspy kit (version ${kit.version}) at the root of ${kit.repository} by \`tools/build-plugin.mjs\`. This edition's version is ${manifest.version}. Don't edit these files: change the kit or \`tools/plugin-overlay/\` and rebuild.\n`);
+// 5. The design kit goes to its own plugin, with its licence and provenance.
+const K = (...p) => path.join(outKit, ...p);
+for (const name of KIT_SKILLS) {
+  if (!fs.existsSync(O('skills', name))) throw new Error(`skills/${name} not built: check KIT_SKILLS against skills/design-kit/`);
+  fs.cpSync(O('skills', name), K('skills', name), { recursive: true });
+  fs.rmSync(O('skills', name), { recursive: true, force: true });
+}
+for (const n of ['LICENSE', 'NOTICE', 'PROVENANCE.md']) {
+  if (fs.existsSync(S('skills/design-kit', n))) write(K(n === 'LICENSE' ? 'LICENSE' : n.replace(/(\.md)?$/, '.md')), fs.readFileSync(S('skills/design-kit', n), 'utf8'));
+}
+for (const f of walk(overlayKit)) {
+  const rel = path.relative(overlayKit, f);
+  if (path.basename(rel).startsWith('_') || path.basename(rel) === '.DS_Store') continue;
+  write(K(rel), fs.readFileSync(f));
+}
 
-// 6. The only image is the icon.
-const images = walk(out).filter((f) => /\.(png|jpe?g|gif|webp|svg|ico)$/i.test(f)).map((f) => path.relative(out, f));
-if (images.join() !== '.claude-plugin/icon.png') throw new Error(`images other than .claude-plugin/icon.png: ${images.join(', ')}`);
+// 6. plugin.json for each: the kit's fields this edition uses, then the plugin's own from its
+// _manifest.json (name, displayName, version, homepage, keywords, icon, links, dependencies).
+const kit = JSON.parse(fs.readFileSync(S('.claude-plugin/plugin.json'), 'utf8'));
+const cmp = (a, b) => a.split('.').map(Number).reduce((r, x, i) => r || x - Number(b.split('.')[i]), 0);
+function manifestFor(dir, ov, label) {
+  const own = JSON.parse(fs.readFileSync(path.join(ov, '_manifest.json'), 'utf8'));
+  const { name, displayName, ...rest } = { name: kit.name, description: kit.description, author: kit.author, homepage: kit.homepage, repository: kit.repository, license: kit.license, keywords: kit.keywords, ...own, version: own.version || kit.version };
+  const m = { name, displayName, version: rest.version, ...rest };
+  write(path.join(dir, '.claude-plugin/plugin.json'), `${JSON.stringify(m, null, 2)}\n`);
+  if (own.version && cmp(kit.version, own.version) >= 0) console.warn(`! the kit (${kit.version}) has caught up with ${label}'s version override (${own.version}): remove "version" from its _manifest.json`);
+  write(path.join(dir, 'BUILD.md'), `# Build\n\nGenerated from the AIspy kit (version ${kit.version}) at the root of ${kit.repository} by \`tools/build-plugin.mjs\`. This plugin's version is ${m.version}. Don't edit these files: change the kit or \`tools/${path.basename(ov)}/\` and rebuild.\n`);
+  return m;
+}
+const manifest = manifestFor(out, overlay, 'aispy-review');
+const manifestKit = manifestFor(outKit, overlayKit, 'aispy-design-kit');
+if (!(manifest.dependencies || []).some((d) => (d.name || d) === manifestKit.name)) throw new Error(`aispy-review's plugin.json must list ${manifestKit.name} under "dependencies"`);
+
+// 7. Limits: the only image is an icon, and each plugin's text stays under the directory's limit.
+const IMG = /\.(png|jpe?g|gif|webp|svg|ico)$/i;
+for (const [dir, label] of [[out, 'aispy-review'], [outKit, 'aispy-design-kit']]) {
+  const files = walk(dir);
+  const images = files.filter((f) => IMG.test(f)).map((f) => path.relative(dir, f));
+  if (images.some((i) => i !== '.claude-plugin/icon.png')) throw new Error(`${label}: images other than .claude-plugin/icon.png: ${images.join(', ')}`);
+  const bytes = files.filter((f) => !IMG.test(f)).reduce((n, f) => n + fs.statSync(f).size, 0);
+  if (bytes > TEXT_LIMIT) throw new Error(`${label}: ${(bytes / 1024).toFixed(0)} KiB of text, over the directory's ${TEXT_LIMIT / 1024} KiB limit`);
+  console.log(`${label}: ${files.length} files, ${(bytes / 1024).toFixed(0)} KiB of text (limit ${TEXT_LIMIT / 1024})`);
+}
 fs.rmSync(src, { recursive: true, force: true });
 
+const pairs = [[target, out], [targetKit, outKit]];
 if (check) {
-  let diff = '';
-  try { execFileSync('diff', ['-r', target, out], { encoding: 'utf8' }); } catch (e) { diff = e.stdout || String(e); }
-  fs.rmSync(out, { recursive: true, force: true });
-  if (diff) { console.log(diff.split('\n').slice(0, 40).join('\n')); console.log('✗ aispy-review/ is out of date: run node tools/build-plugin.mjs'); process.exit(1); }
-  console.log('✓ aispy-review/ is up to date');
+  let stale = false;
+  for (const [t, o] of pairs) {
+    let diff = '';
+    try { execFileSync('diff', ['-r', t, o], { encoding: 'utf8' }); } catch (e) { diff = e.stdout || String(e); }
+    fs.rmSync(o, { recursive: true, force: true });
+    if (diff) { stale = true; console.log(diff.split('\n').slice(0, 40).join('\n')); console.log(`✗ ${path.basename(t)}/ is out of date`); }
+  }
+  if (stale) { console.log('Run node tools/build-plugin.mjs'); process.exit(1); }
+  console.log('✓ aispy-review/ and aispy-design-kit/ are up to date');
 } else {
-  console.log(`Built aispy-review/ from AIspy ${kit.version}: ${walk(out).length} files, version ${manifest.version}.`);
+  for (const [t, o] of pairs) { fs.rmSync(t, { recursive: true, force: true }); fs.cpSync(o, t, { recursive: true }); fs.rmSync(o, { recursive: true, force: true }); }
+  console.log(`Built aispy-review/ (${manifest.version}) and aispy-design-kit/ (${manifestKit.version}) from AIspy ${kit.version}.`);
 }
