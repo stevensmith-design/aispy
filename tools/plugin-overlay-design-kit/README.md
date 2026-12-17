@@ -18,7 +18,9 @@ for you. You can also use these skills on their own, for example to review scree
 - `distinctiveness-review`: an independent check that a design doesn't look generic.
 - `design-build`: one shared reference the others read.
 
-The information-architecture review (`ia-review`) is part of the `aispy-review` plugin.
+The information-architecture review (`ia-review`) is part of the `aispy-review` plugin. Where a
+skill here hands structure or navigation work to `ia-review`, that needs `aispy-review` installed;
+without it, say the IA check wasn't run.
 
 ## Example prompts
 

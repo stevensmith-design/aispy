@@ -24,7 +24,8 @@ Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
   of date, run `node tools/build-plugin.mjs` and commit the result with your change. The two
   folders are the plugin-directory edition, generated from `skills/`, `examples/` and
   `tools/plugin-overlay*/`: never edit them by hand. Each must stay under the directory's 500 KiB of
-  text; the build stops if one doesn't. After a rebuild, also run `node tools/plugin-preflight.mjs
+  text; the build stops if one doesn't. If `aispy-review` goes over, trim the example documents
+  (`EXAMPLES` in the build) before anything under `skills/`. After a rebuild, also run `node tools/plugin-preflight.mjs
   <folder>` and `claude plugin validate ./<folder>` for each.
 
 ## Changes must not make reviews worse

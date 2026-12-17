@@ -141,6 +141,17 @@ fs.copyFileSync(S('LICENSE'), O('LICENSE'));
 // 3. Examples: only those in EXAMPLES. Markup as Markdown, without the embedded images, CSS and
 // scripts (the CSS is templates/base.css plus the brand's theme.css; the script is templates/lang.js).
 const SPEC = 'skills/product-review/templates/layout-spec.md';
+// Documents whose <style> is their own (not a copy of base.css and the theme): kept, minified.
+const OWN_CSS = new Set(['mareo/mareo-jp-mock-pdp-mobile.html']);
+const miniCss = (c) => c.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+const baseRules = new Set(miniCss(fs.readFileSync(S('skills/product-review/templates/base.css'), 'utf8')).match(/[^{}]+\{[^{}]*\}/g) || []);
+// Top-level rules that repeat base.css are dropped; @media and other nested blocks are kept whole.
+const ownCss = (c) => { const m = miniCss(c); let out = ''; let depth = 0; let start = 0;
+  for (let i = 0; i < m.length; i++) {
+    if (m[i] === '{') depth++;
+    else if (m[i] === '}' && --depth === 0) { const rule = m.slice(start, i + 1); if (!baseRules.has(rule)) out += rule; start = i + 1; }
+  }
+  return out + m.slice(start); };
 for (const [pkg, files] of Object.entries(EXAMPLES)) {
   const kept = files.filter((r) => r.endsWith('.html')).map((r) => `\`${r}\``).join(', ');
   for (const rel of files) {
@@ -159,8 +170,15 @@ for (const [pkg, files] of Object.entries(EXAMPLES)) {
     const html = fs.readFileSync(f, 'utf8')
       .replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, 'data:,')
       .replace(/<script>window\.__IMG=\{[\s\S]*?\};<\/script>/, '<!-- embedded images removed -->')
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '<style>/* removed in this edition: templates/base.css and this brand\'s theme.css */</style>')
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '<script>/* removed in this edition: templates/lang.js */</script>')
+      // A second-language copy of the review's own notes (the proposed screen is in both copies):
+      // left out to stay under the size limit; the English copy carries the whole document.
+      .replace(/<template id="t-ja"[\s\S]*?<\/template>/, '<template id="t-ja"><!-- the Japanese copy of this document\'s notes is left out of this edition; the full file is on GitHub --></template>')
+      .replace(/<style\b([^>]*)>([\s\S]*?)<\/style>/g, (m, attrs, css) => (OWN_CSS.has(`${pkg}/${rel}`)
+        ? `<style${attrs}>/* This document's own CSS, minified; rules that repeat templates/base.css are left out. */${ownCss(css)}</style>`
+        : '<style>/* removed in this edition: templates/base.css and this brand\'s theme.css */</style>'))
+      .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/g, (m, attrs, js) => (/window\.reviewInit\s*=\s*function/.test(js) && !/language switch/i.test(js)
+        ? m // the document's own behaviour (for the mock, the proposed page's sticky bars): kept
+        : '<script>/* removed in this edition: templates/lang.js */</script>'))
       // HTML comments and indentation, to stay under the size limit: the markup itself is unchanged.
       .replace(/<!--(?! embedded images removed)[\s\S]*?-->/g, '')
       .replace(/^[ \t]+/gm, '')
@@ -202,6 +220,14 @@ for (const f of walk(overlayKit)) {
   const rel = path.relative(overlayKit, f);
   if (path.basename(rel).startsWith('_') || path.basename(rel) === '.DS_Store') continue;
   write(K(rel), fs.readFileSync(f));
+}
+
+// Bare paths from this plugin's skills into a design-kit skill's folder name the other plugin.
+const kitPath = new RegExp(`\`(${KIT_SKILLS.join('|')})/((?:references|templates)/[^\`]+)\``, 'g');
+for (const f of walk(O('skills')).filter((x) => x.endsWith('.md'))) {
+  const t = fs.readFileSync(f, 'utf8');
+  const u = t.replace(kitPath, (m, skill, rest) => `\`${rest}\` in the \`aispy-design-kit:${skill}\` skill`);
+  if (u !== t) fs.writeFileSync(f, u);
 }
 
 // 6. plugin.json for each: the kit's fields this edition uses, then the plugin's own from its
