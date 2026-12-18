@@ -3,18 +3,18 @@
 This is the plugin-directory edition of AIspy. It carries the full kit's skills, references and
 templates, and some of its reference examples, as Markdown, JSON and an icon only: the directory
 doesn't accept scripts, HTML or CSS files from unverified publishers, and limits each plugin's
-size. It comes as two plugins: this one, `aispy-review` (the workflow, `review-scoping`,
-`ia-review` and the examples), and `aispy-design-kit` (the design skills the review calls: the
-design standards). Read this file once at intake; where it and `SKILL.md` differ, this file wins.
+size. It works with two plugins: this one, `aispy-review` (the workflow, `review-scoping`,
+`ia-review` and the examples), and `agentic-design-standards` (the Agentic Design Kit's design
+skills the review calls: the design standards). Read this file once at intake; where it and `SKILL.md` differ, this file wins.
 
 ## Before intake: check the design kit
 
-The review needs the `aispy-design-kit` plugin. Check that its skills are available
-(`aispy-design-kit:ui-design-review`, `aispy-design-kit:ui-design-principles`,
-`aispy-design-kit:ui-design-system`, `aispy-design-kit:design-refine`,
-`aispy-design-kit:distinctiveness-review`). If any is missing, stop before intake and say: "This
-review needs the AIspy design kit plugin (aispy-design-kit). Install or enable it from the plugin
-directory, then ask again." Never run the review without it, and never use same-named design skills
+The review needs the `agentic-design-standards` plugin. Check that its skills are available
+(`agentic-design-standards:ui-design-review`, `agentic-design-standards:ui-design-principles`,
+`agentic-design-standards:ui-design-system`, `agentic-design-standards:design-refine`,
+`agentic-design-standards:distinctiveness-review`). If any is missing, stop before intake and say:
+"This review needs the Agentic Design Kit's design standards plugin (agentic-design-standards).
+Install or enable it from the plugin directory, then ask again." Never run the review without it, and never use same-named design skills
 from somewhere else in its place.
 
 ## Plugin mode
@@ -33,7 +33,7 @@ commands; if the person asks about the full kit, point them to its README on Git
 | `SKILL.md` says | In this edition |
 |---|---|
 | `skills/design-kit/ia-review/` | `skills/ia-review/` in this plugin (`aispy-review:ia-review`) |
-| `skills/design-kit/<skill>/` (any other) | The `aispy-design-kit` plugin's `<skill>` skill (`aispy-design-kit:<skill>`). A file path under it is in that skill's own folder: invoke the skill and read the file from there. Use these, not same-named skills installed elsewhere |
+| `skills/design-kit/<skill>/` (any other) | The `agentic-design-standards` plugin's `<skill>` skill (`agentic-design-standards:<skill>`). A file path under it is in that skill's own folder: invoke the skill and read the file from there. Use these, not same-named skills installed elsewhere |
 | `templates/<file>.html`, `.css`, `.js` | `templates/<file>.<ext>.md`: the file's exact source in one fenced block. Write the block's contents, unchanged, to `07-deliverables/src/<file>.<ext>` |
 | `examples/brolga/index.html`, `brolga-jp-localisation-review.html`, `brolga-jp-ia-analysis.html` | The same path with `.html.md`: the document's markup and text, with its images, CSS and scripts removed. How it renders: `templates/layout-spec.md` |
 | `examples/mareo/mareo-jp-mock-pdp-mobile.html` and `examples/mareo/mock-spec.md` | `examples/mareo/mareo-jp-mock-pdp-mobile.html.md` (the same way) and `examples/mareo/mock-spec.md`. |

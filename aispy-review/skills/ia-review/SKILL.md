@@ -141,7 +141,7 @@ Report findings by layer. Every finding uses the same schema:
 - **Recommendation**: the specific fix. For a structural finding resolved here (*IA (resolve
   here)*), make it implementation-ready — name the cause in the structure, the exact-or-bounded
   change, the affected screens/labels, and a check that confirms it — the same bar the review skills
-  apply via `references/repair-prescriptions.md` in the `aispy-design-kit:ui-design-review` skill.
+  apply via `references/repair-prescriptions.md` in the `agentic-design-standards:ui-design-review` skill.
 - **Handoff target**: where the fix actually lands when it is not pure IA — visual hierarchy → `ui-design-review`, implementation → `ui-design-principles`, naming/token consistency → `ui-design-system`, or *IA (resolve here)* when structural
 
 Do not report things that are subjective preferences — only findings with a clear user impact rationale.

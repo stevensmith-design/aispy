@@ -1,7 +1,7 @@
 // Local pre-check of the plugin folder against the plugin directory's rules for an unverified
 // publisher, as the validator reported them. It catches the mechanical ones before submitting;
 // the directory's validator is still the authority.
-// Usage: node tools/plugin-preflight.mjs [aispy-review | aispy-design-kit]
+// Usage: node tools/plugin-preflight.mjs [plugin folder, default aispy-review]
 import fs from 'node:fs';
 import path from 'node:path';
 
