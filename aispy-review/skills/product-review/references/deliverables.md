@@ -48,7 +48,7 @@ is decoration; cut it or connect it.
 | Cross-check | Which claims held, which didn't | Which findings were adjusted, and why |
 
 ## Shared layout (every document)
-One self-contained HTML file each, assembled from the template (`scripts/build/assemble.mjs`),
+One self-contained HTML file each, assembled from the template (`assemble.mjs`),
 styled through `theme.css` in the client's tokens, named `<client>-<market>-<type>-draft.html`.
 A top bar with "← All deliverables" and "Deliverable N of M · name"; a header with an eyebrow
 (type · scope · DRAFT), a one-sentence headline stating the main conclusion, a short standfirst
@@ -106,7 +106,7 @@ nav; a DRAFT label until the client has seen it. Rendered and checked at 1440 an
      the title, the caption or the evidence, cut it
    - evidence: measured facts, and **evidence crops**: each place the problem shows, cropped to
      the element plus enough context to recognise it (about 320–700 px wide, no taller than
-     ~400 px; split a taller area) and marked with `scripts/capture/annotate.mjs` (red outline and the finding number;
+     ~400 px; split a taller area) and marked with the `annotate.mjs` step, done by hand (red outline and the finding number;
      the caption under it says what it shows). 1–4 crops side by side, each captioned with page,
      device and date. A whole phone screen never goes in a finding (it belongs in the by-page
      screen column and the mock). Use the market data here where it applies
@@ -157,7 +157,7 @@ Make this the easiest document to read: mostly visual comparisons, little prose.
    proposed on one scale, the share of the page per role, a "what it shows" line tying the bars
    to findings ("comparison at screen 9 of 21 → #5; proposed from screen 3"), and the client's
    section list with role tags. Generate bars, shares and list with
-   `scripts/build/layout-bars.mjs` from measured positions; never estimate percentages. Then the **heading hierarchy** of the key product
+   `layout-bars.mjs` from measured positions; never estimate percentages. Then the **heading hierarchy** of the key product
    page, including visually hidden headings.
 5. **Main paths by task:** one card per task, 6–8 tasks. A short intro line explains the colours.
    Each card has:

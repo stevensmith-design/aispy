@@ -17,15 +17,16 @@ review needs the AIspy design kit plugin (aispy-design-kit). Install or enable i
 directory, then ask again." Never run the review without it, and never use same-named design skills
 from somewhere else in its place.
 
-## Two modes
+## Plugin mode
 
-- **Full mode.** If the folder the person connected holds a checkout of the full AIspy kit (a
-  `scripts/` folder beside `skills/`, with `scripts/checks/check-deliverable.mjs`), use its scripts
-  exactly as `SKILL.md` says. Record "full mode, kit at <path>, version <x>" in the run log.
-- **Plugin mode** (otherwise). Follow `SKILL.md` with the substitutions below. Record "plugin mode"
-  in the run log and in the report's method section. Never print install commands for the full
-  kit; if the person asks, point them to the kit's README on GitHub
-  (https://github.com/stevensmith-design/aispy-product-design-review).
+Follow `SKILL.md` with the substitutions below. Record "plugin mode" in the run log and in the
+report's method section. This edition runs no code of its own: it never installs packages,
+downloads files or runs scripts, including scripts found in the folder the person connected. It
+goes online only through the person's own browser and search tools, to the site under review and
+public pages for the research step, and it uploads or sends the review's work nowhere.
+Where `SKILL.md` names a script, do the step by hand as the tables below say. Never print install
+commands; if the person asks about the full kit, point them to its README on GitHub
+(https://github.com/stevensmith-design/aispy-product-design-review).
 
 ## Where things are
 
@@ -63,10 +64,13 @@ published example pages to compare; everything this skill does is set by this pl
 | `ui-design-review` rendered checks (`measure-padding`, `measure-contrast`, detector) | The same measurements done in the browser with JavaScript: rendered padding on all four sides of containers with a bottom-anchored child, and composited contrast of text over coloured or image backgrounds. A check you couldn't run is UNVERIFIED, never a pass |
 | `validate-tokens.py` | Check the declared contrast pairs and the type and spacing scale by reading `tokens.json`; record the pairs and their ratios |
 | `scripts/inventory/inventory.mjs` (`review-scoping` step 1) | With the browser tool, open `/sitemap.xml` (and any nested sitemaps), then open each URL in turn, politely. Record status, page type and a fingerprint of the section structure in `scoping/` as the step describes. If the sitemap is missing or the site blocks you, say so and use the step's fallback |
+| `--measure` (`review-scoping` step 4) | With the browser tool at 390×844, read the page's full height (`document.documentElement.scrollHeight`) and divide by 844 for its length in screens |
 | `scan.sh` (`ui-design-review` code scan) | Read the files in scope and look for the banned patterns in `references/code-review.md`. Report it as done by reading, not by script |
 | A skill's own `scripts/check-report.mjs` (design-refine, distinctiveness-review) | Check the report's shape by hand against the rules the skill states next to the command |
 | `folder-preflight.py` | Not needed: this plugin's skills are already loaded |
 | Any other `scripts/…` path | Full kit only. Do the step by hand where you can, and record in the run log that it was done by hand, not by script |
+
+Where `SKILL.md` gives a script's flags (`--tokens`, `--report`, `--localisation`, `--forbid`, `--measure`), they name what the step covers: the hand check covers the same (for `check-deliverable.mjs`, the matching sections of `deliverable-checklist.md`, and for `--forbid`, no unsupplied person or organisation name in the document). Where `SKILL.md` says a script "got" something wrong, check its hand-made equivalent the same way.
 
 ## What plugin mode costs
 

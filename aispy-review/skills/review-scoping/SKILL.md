@@ -19,7 +19,7 @@ matter for the client's goal.
 
 ## Steps
 
-1. **Inventory.** Run `scripts/inventory/inventory.mjs --site https://example.com --out scoping/`.
+1. **Inventory.** Do the `inventory.mjs` step by hand (see `plugin-mode.md`).
    It reads `/sitemap.xml` (and nested sitemaps), fetches each URL politely, and records status,
    template fingerprint and page type. Shopify sites expose the template in section IDs
    (`template--<id>__…`) and the page type in their analytics data; other sites are grouped by a
