@@ -57,12 +57,7 @@ Don't polish before the person has seen it.
   4. the kit's skills are readable.
   Exception: if the person supplies only screens (no URL or build), skip check 2 and record in
   `01-frame.md` that the sweep is done from the supplied screens.
-  If check 3 fails only because the capture helper isn't installed (no
-  `scripts/capture/node_modules`), offer to install it, in the same message as the agents question
-  when both are open: "The screenshot helper isn't installed. OK to install it now? It runs
-  a full-kit command (see `plugin-mode.md`) and a full-kit command (see `plugin-mode.md`) in the pack's `scripts/capture/` folder."
-  With a yes, run those two commands there, then re-run check 3. If the person declines or the
-  install fails, check 3 has failed.
+  In this edition there is nothing to install: check 3 is a browser tool (see `plugin-mode.md`).
   If any fails, **stop and tell the person** what failed and what it would cost the review. Don't
   continue in a reduced mode: lenses run in your own context are not independent, take a
   fraction of the time and find far less, and the result can't be compared with the reference
@@ -156,7 +151,7 @@ step 3 still runs (see "Supplied guidelines"). If both are supplied, don't extra
 the team's guidelines into a copy of the supplied extraction as "Supplied guidelines" describes.
 
 ### 2 · Capture
-Use the browser (or `scripts/capture/capture.mjs` when the shell can reach the site). For a native
+Use the browser (or `capture.mjs` when the shell can reach the site). For a native
 app, use supplied screens or a simulator or emulator, captured flow by flow, with the sweep done
 by hand. For each
 page, priority device first, at 390×844 and 1440×900:
@@ -166,7 +161,7 @@ page, priority device first, at 390×844 and 1440×900:
 - Screenshots down the whole page (zoom where detail matters). Save images as files; don't pull
   image data through the conversation.
 - DOM facts with small in-page scripts: headings (including visually hidden ones), computed type
-  and colour, hidden text, link and button destinations (`scripts/capture/extract-in-page.js` and
+  and colour, hidden text, link and button destinations (`extract-in-page.js` and
   `sweep-in-page.js` help).
 - **Sweep:** open every pop-up, ⓘ, accordion, filter, tab, option selector, the menu and the
   footer once. Write `02-capture/sweep.md`, one line each with what's inside.
@@ -292,16 +287,16 @@ what each analysis component must lead to.
    mapping notes and correct any role it got wrong, keeping each source comment true. Same
    layout for every client; only the theme changes. Don't edit `base.css`.
 2. **Make the evidence images first.** For every finding, crop the captures to the element and
-   mark them with `scripts/capture/annotate.mjs` (outline and finding number; the caption explains), the
+   mark them with `annotate.mjs` (outline and finding number; the caption explains), the
    way the reference review did: small, legible crops, never whole screens in a finding. For the
    by-page layout, also annotate each page's whole screens for the column.
 3. Fill `report.html` (or `report-by-page.html` if that layout was chosen) and `ia.html` slot by
    slot, replacing all the made-up sample content.
    Measure section positions for every key page type (and one benchmark page) and generate the
-   page-layout bars and shares with `scripts/build/layout-bars.mjs`; write the "what it shows"
+   page-layout bars and shares with `layout-bars.mjs`; write the "what it shows"
    line under each from its numbers.
-4. Assemble each with `scripts/build/assemble.mjs` (one self-contained file, images embedded)
-   and run `scripts/checks/check-deliverable.mjs` on it, with `--tokens 03-system/tokens.json`,
+4. Assemble each with `assemble.mjs` (one self-contained file, images embedded)
+   and do the `check-deliverable.mjs` step by hand (see `plugin-mode.md`) on it, with `--tokens 03-system/tokens.json`,
    `--localisation` for a
    localisation review and `--forbid` listing every person or organisation name you can see in
    your context that wasn't supplied at intake and isn't one this run cites (its benchmarks,
@@ -406,7 +401,7 @@ finding it answers, and why this design should work better.
 6. **Hidden states:** a marker on something hidden (pop-up, drawer, accordion, ⓘ) either shows the
    opened state in an inset, or sits on the thing that opens it with "opens ___" in the note.
    Anything moved off the first screen keeps a visible entry point.
-7. **Assemble and run `check-deliverable.mjs` on the mock** (with `--report`): every marker has
+7. **Assemble and do the `check-deliverable.mjs` step by hand (see `plugin-mode.md`) on the mock** (with `--report`): every marker has
    a note and a finding, the current side has its fixed layer, no sample content is left.
    Then **independent checks on the rendered mock,** as separate agents given only the render
    and the report:
@@ -437,5 +432,5 @@ below, then hand over the package with a short note of what's in it.
   one independent translation review agent, then apply its corrections and check the pages at
   390. The translation goes in a second `<template id="t-ja">` in the same source file; the
   language switch appears and persists between pages on its own.
-- Assemble every document again, run `check-deliverable.mjs` on each (it compares the two
+- Assemble every document again, do the `check-deliverable.mjs` step by hand (see `plugin-mode.md`) on each (it compares the two
   languages), and check the links and both widths.

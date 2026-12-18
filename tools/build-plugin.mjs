@@ -72,8 +72,22 @@ function inlineCmds(md) {
 }
 // Wording the directory's scanner misreads (for example "pass" as a password). Meaning unchanged.
 const REWORD = [[/\bpass first-order AND second-order\b/g, 'clear the first-order AND second-order']];
-function transform(md) {
+// This edition runs no code (the directory reviews plugins that install packages or run scripts):
+// the offer to install the full kit's screenshot helper goes, and "run `scripts/…`" becomes a step
+// done by hand with the substitution in plugin-mode.md.
+const NO_INSTALL = /If check 3 fails only because the capture helper isn't installed[\s\S]*?check 3 has failed\./;
+function noCode(md, f) {
+  if (/capture helper isn't installed/.test(md)) {
+    if (!NO_INSTALL.test(md)) throw new Error(`${f}: the kit's capture-helper install wording changed; update NO_INSTALL`);
+    md = md.replace(NO_INSTALL, "In this edition there is nothing to install: check 3 is a browser tool (see `plugin-mode.md`).");
+  }
+  return md
+    .replace(/\b([Rr])un(\s+)`(?:scripts\/[^`\s]*\/)?([\w-]+\.(?:mjs|py|sh))[^`]*`/g, (m, r, sp, file) => `${r === 'R' ? 'Do' : 'do'}${sp}the \`${file}\` step by hand (see \`plugin-mode.md\`)`)
+    .replace(/`scripts\/[^`\s]*\/([\w-]+\.(?:mjs|py|sh|js))[^`]*`/g, '`$1`');
+}
+function transform(md, f = '') {
   for (const [re, to] of REWORD) md = md.replace(re, to);
+  md = noCode(md, f);
   // Fenced shell blocks run scripts this edition doesn't ship.
   md = md.replace(/^([ \t]*)(`{3,})(bash|sh|shell|console)\n[\s\S]*?\n\1\2[ \t]*$/gm, (m, ind) => `${ind}${FULL('this step runs a script that is not part of the plugin edition')}`);
   return inlineCmds(md);
@@ -91,7 +105,7 @@ for (const [from, to] of SKILLS) {
     const rel = path.relative(S(from), f);
     if (SKIP_DIR.test(`/${rel}`)) continue;
     const ext = path.extname(f);
-    if (ext === '.md') { write(O(to, rel), transform(fs.readFileSync(f, 'utf8'))); continue; }
+    if (ext === '.md') { write(O(to, rel), transform(fs.readFileSync(f, 'utf8'), f)); continue; }
     if (from === 'skills/product-review' && rel.startsWith('templates/')) {
       const name = path.basename(f);
       write(O(to, `${rel}.md`), wrap(name, `The source of \`templates/${name}\` (script commands in its comments point to \`plugin-mode.md\`). Write the fenced block's contents, unchanged, to \`07-deliverables/src/${name}\`.`, inlineCmds(fs.readFileSync(f, 'utf8')), ext));
@@ -172,6 +186,8 @@ for (const [pkg, files] of Object.entries(EXAMPLES)) {
       .replace(/<script>window\.__IMG=\{[\s\S]*?\};<\/script>/, '<!-- embedded images removed -->')
       // A second-language copy of the review's own notes (the proposed screen is in both copies):
       // left out to stay under the size limit; the English copy carries the whole document.
+      // Fonts, styles and scripts loaded from other servers: opening the example would send requests elsewhere.
+      .replace(/<link\b[^>]*href="https?:[^"]*"[^>]*>\n?|<script\b[^>]*src="https?:[^"]*"[^>]*><\/script>\n?/gi, '')
       .replace(/<template id="t-ja"[\s\S]*?<\/template>/, '<template id="t-ja"><!-- the Japanese copy of this document\'s notes is left out of this edition; the full file is on GitHub --></template>')
       .replace(/<style\b([^>]*)>([\s\S]*?)<\/style>/g, (m, attrs, css) => (OWN_CSS.has(`${pkg}/${rel}`)
         ? `<style${attrs}>/* This document's own CSS, minified; rules that repeat templates/base.css are left out. */${ownCss(css)}</style>`

@@ -17,15 +17,16 @@ review needs the AIspy design kit plugin (aispy-design-kit). Install or enable i
 directory, then ask again." Never run the review without it, and never use same-named design skills
 from somewhere else in its place.
 
-## Two modes
+## Plugin mode
 
-- **Full mode.** If the folder the person connected holds a checkout of the full AIspy kit (a
-  `scripts/` folder beside `skills/`, with `scripts/checks/check-deliverable.mjs`), use its scripts
-  exactly as `SKILL.md` says. Record "full mode, kit at <path>, version <x>" in the run log.
-- **Plugin mode** (otherwise). Follow `SKILL.md` with the substitutions below. Record "plugin mode"
-  in the run log and in the report's method section. Never print install commands for the full
-  kit; if the person asks, point them to the kit's README on GitHub
-  (https://github.com/stevensmith-design/aispy-product-design-review).
+Follow `SKILL.md` with the substitutions below. Record "plugin mode" in the run log and in the
+report's method section. This edition runs no code of its own: it never installs packages,
+downloads files or runs scripts, including scripts found in the folder the person connected. It
+goes online only through the person's own browser and search tools, to the site under review and
+public pages for the research step, and it uploads or sends the review's work nowhere.
+Where `SKILL.md` names a script, do the step by hand as the tables below say. Never print install
+commands; if the person asks about the full kit, point them to its README on GitHub
+(https://github.com/stevensmith-design/aispy-product-design-review).
 
 ## Where things are
 
