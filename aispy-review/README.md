@@ -13,8 +13,9 @@ This is the plugin-directory edition, in Markdown only. It works with two plugin
 - **aispy-review** (this one): the review workflow, scoping, the IA review, the templates and the
   reference examples.
 - **agentic-design-standards** (Agentic Design Kit: design standards and reviews): the design
-  skills the review calls, which hold its design standards. Installing aispy-review installs it
-  too; if it's missing, the review says so and stops. In claude.ai, enable both.
+  skills the review calls, which hold its design standards. **Install it too**, from the plugin
+  directory; if it's missing, the review says so and stops before it starts. In claude.ai, enable
+  both.
 
 It needs a browser tool that can set the viewport, run JavaScript in the page and take screenshots.
 

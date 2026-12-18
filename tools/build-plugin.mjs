@@ -2,8 +2,9 @@
 // review workflow (product-review, review-scoping, ia-review) and a chosen set of example documents.
 // The design-kit skills the review calls (its design standards) come from a separate plugin,
 // agentic-design-standards, built in the Agentic Design Kit's own repository; aispy-review depends
-// on it. The directory takes at most 500 KiB of text per plugin from an unverified publisher, and
-// one submission per repository.
+// on it. The directory takes at most 500 KiB of text per plugin from an unverified publisher, one
+// submission per repository, and no "dependencies" in plugin.json, so the link is the check at the
+// start of plugin-mode.md: it stops and says to install the design plugin if its skills are missing.
 // Usage: node tools/build-plugin.mjs            rebuild aispy-review/
 //        node tools/build-plugin.mjs --check    exit 1 if it is out of date (tracked files only)
 //
@@ -250,7 +251,8 @@ function manifestFor(dir, ov, label) {
   return m;
 }
 const manifest = manifestFor(out, overlay, 'aispy-review');
-if (!(manifest.dependencies || []).some((d) => (d.name || d) === DESIGN_PLUGIN)) throw new Error(`aispy-review's plugin.json must list ${DESIGN_PLUGIN} under "dependencies"`);
+if (manifest.dependencies) throw new Error('aispy-review\'s plugin.json has "dependencies": the directory accepts them only from Verified organizations (LOCAL_CODE_DEPENDENCY)');
+if (!fs.readFileSync(O('skills/product-review/plugin-mode.md'), 'utf8').includes(`${DESIGN_PLUGIN}:ui-design-review`)) throw new Error(`plugin-mode.md must check for the ${DESIGN_PLUGIN} skills before intake`);
 for (const f of walk(out)) if (/\.(md|json)$/.test(f) && fs.readFileSync(f, 'utf8').includes('aispy-design-kit')) throw new Error(`${path.relative(out, f)} still names aispy-design-kit: the design plugin is ${DESIGN_PLUGIN}`);
 
 // 7. Limits: the only image is the icon plugin.json names (a file name no text uses: the directory
@@ -280,5 +282,5 @@ if (check) {
   console.log('✓ aispy-review/ is up to date');
 } else {
   for (const [t, o] of pairs) { fs.rmSync(t, { recursive: true, force: true }); fs.cpSync(o, t, { recursive: true }); fs.rmSync(o, { recursive: true, force: true }); }
-  console.log(`Built aispy-review/ (${manifest.version}) from AIspy ${kit.version}, depending on ${DESIGN_PLUGIN}.`);
+  console.log(`Built aispy-review/ (${manifest.version}) from AIspy ${kit.version} (it needs the ${DESIGN_PLUGIN} plugin installed too).`);
 }

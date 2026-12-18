@@ -16,8 +16,5 @@
   "icon": "./.claude-plugin/aispy-mark.png",
   "supportUrl": "https://github.com/stevensmith-design/aispy-product-design-review/issues",
   "documentationUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/README.md",
-  "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/PRIVACY.md",
-  "dependencies": [
-    "agentic-design-standards"
-  ]
+  "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/PRIVACY.md"
 }
