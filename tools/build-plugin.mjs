@@ -82,12 +82,15 @@ function noCode(md, f) {
     md = md.replace(NO_INSTALL, "In this edition there is nothing to install: check 3 is a browser tool (see `plugin-mode.md`).");
   }
   return md
+    .replace(/ \(or `[^`]*capture\.mjs` when the shell can reach the site\)/g, '')
+    .replace(/\bwith `(?:scripts\/[^`\s]*\/)?([\w-]+\.(?:mjs|py|sh))`/g, 'with the `$1` step, done by hand')
     .replace(/\b([Rr])un(\s+)`(?:scripts\/[^`\s]*\/)?([\w-]+\.(?:mjs|py|sh))[^`]*`/g, (m, r, sp, file) => `${r === 'R' ? 'Do' : 'do'}${sp}the \`${file}\` step by hand (see \`plugin-mode.md\`)`)
     .replace(/`scripts\/[^`\s]*\/([\w-]+\.(?:mjs|py|sh|js))[^`]*`/g, '`$1`');
 }
 function transform(md, f = '') {
   for (const [re, to] of REWORD) md = md.replace(re, to);
   md = noCode(md, f);
+  md = inlineCmds(md).replace(/ step \(see `plugin-mode\.md`\)\)/g, ' step, see `plugin-mode.md`)');
   // Fenced shell blocks run scripts this edition doesn't ship.
   md = md.replace(/^([ \t]*)(`{3,})(bash|sh|shell|console)\n[\s\S]*?\n\1\2[ \t]*$/gm, (m, ind) => `${ind}${FULL('this step runs a script that is not part of the plugin edition')}`);
   return inlineCmds(md);

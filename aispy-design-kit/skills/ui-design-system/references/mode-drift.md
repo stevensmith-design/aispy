@@ -12,7 +12,7 @@ A system exists; verify the code still obeys it.
    comfort" case where `tokens.json` validates but the shipped CSS carries different values (see
    `references/validator-rationale.md`):
 
-   > **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+   ``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
    Without `--theme`, this specific implementation-vs-tokens check is SKIPPED, not passed — say so in
    the report rather than implying the code was checked.
 2. Compare the codebase against the documented tokens:

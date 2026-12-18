@@ -54,7 +54,7 @@ for (const f of files) {
   if (buf.length > 256 * 1024) err(`${r}: ${Math.round(buf.length / 1024)} KB: text over 256 KB isn't read in full`);
   // Installing packages, downloading, or loading files from other servers: the directory sends a plugin
   // that does any of these to a person's review ("sending data elsewhere ... running a package").
-  s.split('\n').forEach((line, i) => { const m = line.match(/\b(?:npm|pnpm|yarn|pip3?|uv|brew|gem|cargo|go)\s+(?:install|add|i|get)\b|playwright install|\b(?:curl|wget)\s|<(?:link|script|img|iframe)\b[^>]*(?:href|src)="https?:/i) || line.match(/\b(?:npx|uvx|bunx|pipx)\s+[a-z@]/); if (m) err(`${r}:${i + 1}: installs, downloads or loads from elsewhere ("${m[0]}"): ${line.trim().slice(0, 100)}`); });
+  s.split('\n').forEach((line, i) => { const m = line.match(/\b(?:npm|pnpm|yarn|pip3?|uv|brew|gem|cargo|go)\s+(?:install|add|i|get)\b|playwright install|\b(?:curl|wget)\s|<(?:link|script|img|iframe)\b[^>]*(?:href|src)="https?:/i) || line.match(/\b(?:npx|uvx|bunx|pipx)\s+[a-z@]/) || line.match(/\buses? (?:its|the kit's|the full kit's) scripts\b|\bfull mode\b|\bwhen the shell can reach\b/i); if (m) err(`${r}:${i + 1}: installs, downloads or loads from elsewhere ("${m[0]}"): ${line.trim().slice(0, 100)}`); });
   s.split('\n').forEach((line, i) => { for (const re of CMD) if (re.test(line)) { warn(`${r}:${i + 1}: command line: ${line.trim().slice(0, 120)}`); break; } });
 }
 

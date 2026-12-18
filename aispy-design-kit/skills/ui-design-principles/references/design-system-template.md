@@ -409,7 +409,7 @@ The token-graph validator computes the relationships and gates them. Run it afte
 > resolve it from the active skill catalog/configuration and paste the answer here, so every later
 > run of the commands below is reproducible instead of guessed.
 
-> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
 
 Resolve every `FAIL` before shipping. A `PASS` means the relationships cohere — it is not visual
 sign-off (it cannot see layout, rhythm, or taste).
@@ -461,7 +461,7 @@ override without a log entry is a violation, not a design decision.
 Run `ui-design-review` (code scan) and `ui-design-system` (Drift mode) periodically to check the
 codebase matches this document:
 
-> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+``the full kit's `scan` step (see `plugin-mode.md`)``
 
 `scan.sh` exits 2 when it cannot read the target (not a git repository, or an unresolvable
 `--diff` branch). A 2 is missing coverage, not a pass.

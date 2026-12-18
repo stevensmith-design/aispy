@@ -19,8 +19,8 @@ This is the plugin-directory edition, in Markdown only. It comes as two plugins:
 It needs a browser tool that can set the viewport, run JavaScript in the page and take screenshots.
 
 The full kit, with its capture and checking scripts, is on GitHub:
-https://github.com/stevensmith-design/aispy-product-design-review. If a checkout of it is in your workspace, this edition
-uses its scripts.
+https://github.com/stevensmith-design/aispy-product-design-review. To use the scripts, run the review from a clone of
+the full kit instead. This edition runs no code: it installs nothing and runs no scripts, including any in your workspace.
 
 ## Use
 
@@ -54,8 +54,9 @@ index page and the final package.
   in for you, adds to a cart or enters personal or payment details.
 - **It stopped and is waiting.** The three stops above are where you review the work. Reply with
   your changes, or say it's fine to go on.
-- **Full mode or plugin mode.** The run log says which. Full mode uses the scripts of a full kit
-  checkout in your workspace; plugin mode does the same steps with your browser tool.
+- **Measurements done by eye.** This edition does the full kit's script steps with your browser
+  tool and by hand, and the run log says so. For script-measured checks, run the review from a
+  clone of the full kit.
 - **Something else:** https://github.com/stevensmith-design/aispy-product-design-review/issues
 
 ## Examples

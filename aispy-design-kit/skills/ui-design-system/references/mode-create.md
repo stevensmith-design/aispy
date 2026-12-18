@@ -30,7 +30,7 @@ visual direction; then encode and validate its system.
 4. **Relationships (Layer 4).** Write down why the values cohere, then prove it with the validator
    (invocation in SKILL.md — greenfield uses `--strict`):
 
-   > **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+   ``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
 
    `--strict`: the core relationships (body-on-canvas, CTA-label, value step, neutral ramp) must be
    *assessed*, not SKIPped — an unresolved required role FAILs, so a half-populated token file can't

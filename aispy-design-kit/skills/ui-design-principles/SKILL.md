@@ -218,7 +218,7 @@ falling back to common vendor roots (`.claude/skills`, `.agents/skills`, `$SKILL
 `~/.claude/skills`) only if that fails, then run it `--strict` and **print the resolved path in your
 report** as evidence of which copy ran:
 
-> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
 
 **Validator absent (degraded mode).** If no `validate-tokens.py` can be discovered, do **not** claim
 a `PASS` and do **not** silently skip the gate. Report the token relationships as **UNVERIFIED**,
@@ -310,7 +310,7 @@ none of them existed when the gate passed.
 So: **when a new element type introduces a token, re-run the validator before the next element
 type.**
 
-> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
 
 It is cheap and it fails early, while one component depends on the new value instead of twelve. A
 `PASS` recorded at bootstrap is evidence about the system you had then, not the one you are

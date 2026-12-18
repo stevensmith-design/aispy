@@ -45,7 +45,7 @@ background↔card value step, type-scale ratios, elevation monotonicity. The **f
 catalog, exit codes, and coverage semantics are in `references/validator-checks.md`**; dated
 per-check provenance is in `references/validator-rationale.md`.
 
-> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
 
 **Caveat.** Preserve the validator's exact verdict: exit 0 may be **PASS WITH WARNINGS**, not clean.
 Name every WARN and SKIP; never reduce the final status to “PASS” from an earlier run. Token

@@ -106,7 +106,7 @@ nav; a DRAFT label until the client has seen it. Rendered and checked at 1440 an
      the title, the caption or the evidence, cut it
    - evidence: measured facts, and **evidence crops**: each place the problem shows, cropped to
      the element plus enough context to recognise it (about 320–700 px wide, no taller than
-     ~400 px; split a taller area) and marked with `annotate.mjs` (red outline and the finding number;
+     ~400 px; split a taller area) and marked with the `annotate.mjs` step, done by hand (red outline and the finding number;
      the caption under it says what it shows). 1–4 crops side by side, each captioned with page,
      device and date. A whole phone screen never goes in a finding (it belongs in the by-page
      screen column and the mock). Use the market data here where it applies

@@ -95,7 +95,7 @@ Discover its active path; do not hard-code the example repository path.
 
 Useful read-only queries:
 
-> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
+``the full kit's `search` step (see `plugin-mode.md`)``
 
 Use the results to produce at most three candidate directions. For each candidate, state:
 

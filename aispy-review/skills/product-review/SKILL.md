@@ -151,7 +151,7 @@ step 3 still runs (see "Supplied guidelines"). If both are supplied, don't extra
 the team's guidelines into a copy of the supplied extraction as "Supplied guidelines" describes.
 
 ### 2 · Capture
-Use the browser (or `capture.mjs` when the shell can reach the site). For a native
+Use the browser. For a native
 app, use supplied screens or a simulator or emulator, captured flow by flow, with the sweep done
 by hand. For each
 page, priority device first, at 390×844 and 1440×900:
@@ -283,19 +283,19 @@ Build both documents from the templates (`templates/README.md`): the form is fix
 and judgement are yours. `references/deliverables.md` says what each section must contain and
 what each analysis component must lead to.
 1. Copy `templates/` to `07-deliverables/src/`. Generate `theme.css` from the extracted tokens
-   (the full kit's `theme-from-tokens` step (see `plugin-mode.md`)), read its
+   (the full kit's `theme-from-tokens` step, see `plugin-mode.md`), read its
    mapping notes and correct any role it got wrong, keeping each source comment true. Same
    layout for every client; only the theme changes. Don't edit `base.css`.
 2. **Make the evidence images first.** For every finding, crop the captures to the element and
-   mark them with `annotate.mjs` (outline and finding number; the caption explains), the
+   mark them with the `annotate.mjs` step, done by hand (outline and finding number; the caption explains), the
    way the reference review did: small, legible crops, never whole screens in a finding. For the
    by-page layout, also annotate each page's whole screens for the column.
 3. Fill `report.html` (or `report-by-page.html` if that layout was chosen) and `ia.html` slot by
    slot, replacing all the made-up sample content.
    Measure section positions for every key page type (and one benchmark page) and generate the
-   page-layout bars and shares with `layout-bars.mjs`; write the "what it shows"
+   page-layout bars and shares with the `layout-bars.mjs` step, done by hand; write the "what it shows"
    line under each from its numbers.
-4. Assemble each with `assemble.mjs` (one self-contained file, images embedded)
+4. Assemble each with the `assemble.mjs` step, done by hand (one self-contained file, images embedded)
    and do the `check-deliverable.mjs` step by hand (see `plugin-mode.md`) on it, with `--tokens 03-system/tokens.json`,
    `--localisation` for a
    localisation review and `--forbid` listing every person or organisation name you can see in
