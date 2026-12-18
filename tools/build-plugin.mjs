@@ -1,8 +1,8 @@
 // Build the plugin-directory edition of AIspy from the kit in this repository: aispy-review/, the
 // review workflow (product-review, review-scoping, ia-review) and a chosen set of example documents.
 // The design-kit skills the review calls (its design standards) come from a separate plugin,
-// agentic-design-standards, built in the Agentic Design Kit's own repository; aispy-review depends
-// on it. The directory takes at most 500 KiB of text per plugin from an unverified publisher, one
+// agentic-design-standards, built in the Agentic Design Kit's own repository; aispy-review needs it
+// installed too. The directory takes at most 500 KiB of text per plugin from an unverified publisher, one
 // submission per repository, and no "dependencies" in plugin.json, so the link is the check at the
 // start of plugin-mode.md: it stops and says to install the design plugin if its skills are missing.
 // Usage: node tools/build-plugin.mjs            rebuild aispy-review/
@@ -31,7 +31,7 @@ const overlay = path.join(root, 'tools/plugin-overlay');
 const target = path.join(root, 'aispy-review');
 const check = process.argv.includes('--check');
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-review-'));
-// The design-kit skills come from the Agentic Design Kit's directory plugin, which this one depends
+// The design-kit skills come from the Agentic Design Kit's directory plugin, which must be installed
 // on; they are left out of this edition. ia-review stays: it is one of the review's lenses, and the
 // design plugin doesn't carry it.
 const DESIGN_PLUGIN = 'agentic-design-standards';
@@ -149,7 +149,10 @@ const runRules = ((agents.match(/## Running a review\n([\s\S]*?)(?=\n## |$)/) ||
 
 // Design-kit licence and provenance.
 for (const n of ['LICENSE', 'NOTICE', 'PROVENANCE.md']) {
-  if (fs.existsSync(S('skills/design-kit', n))) write(O('notices', `design-kit-${n.replace(/\.md$/, '')}.md`), fs.readFileSync(S('skills/design-kit', n), 'utf8'));
+  if (!fs.existsSync(S('skills/design-kit', n))) continue;
+  const body = fs.readFileSync(S('skills/design-kit', n), 'utf8');
+  // The provenance describes the full kit's bundled copy; in this edition only ia-review is bundled.
+  write(O('notices', `design-kit-${n.replace(/\.md$/, '')}.md`), n === 'PROVENANCE.md' ? body.replace(/^(# .*\n)/, `$1\n> **In this plugin edition** only \`ia-review\` is bundled (in \`skills/ia-review/\`). The other design-kit skills are in the separate \`agentic-design-standards\` plugin.\n`) : body);
 }
 fs.copyFileSync(S('LICENSE'), O('LICENSE'));
 
@@ -237,8 +240,8 @@ for (const f of walk(O('skills')).filter((x) => x.endsWith('.md'))) {
   if (u !== t) fs.writeFileSync(f, u);
 }
 
-// 6. plugin.json for each: the kit's fields this edition uses, then the plugin's own from its
-// _manifest.json (name, displayName, version, homepage, keywords, icon, links, dependencies).
+// 6. plugin.json: the kit's fields this edition uses, then the plugin's own from its
+// _manifest.json (name, displayName, version, homepage, keywords, icon, links).
 const kit = JSON.parse(fs.readFileSync(S('.claude-plugin/plugin.json'), 'utf8'));
 const cmp = (a, b) => a.split('.').map(Number).reduce((r, x, i) => r || x - Number(b.split('.')[i]), 0);
 function manifestFor(dir, ov, label) {
