@@ -6,6 +6,7 @@ measured against.
 
 ## Unreleased
 
+- Plugin-directory edition retired: `aispy-review/`, `tools/build-plugin.mjs`, `tools/plugin-overlay/` and `tools/plugin-preflight.mjs` (added in #98–#106) are removed. The directory's rules for unverified publishers (500 KiB of text per plugin, no `dependencies`, one submission per repository, and no telling the user to install another plugin) don't fit a pack that needs its design standards. The kit itself is unchanged; it's installed from this repository as before.
 - `skills/design-kit/` synced byte-for-byte from the public Agentic Design Kit at `5ebd72a` (kit #17, merged 15 December 2026 UTC), with `PROVENANCE.md` updated. No new steps:
   - `ui-design-principles/references/rules.md` and `ui-design-review/references/rules.md`: seven new AI-tell warning signs, each with what to do instead (tracked-caps labels, pills everywhere, near-black with one acid accent, hairline broadsheet, glyph punctuation such as middle-dot meta lines and arrows glued onto link text, imitation material, geometric crops of organic subjects). Three also get rows in the Substitutes table.
   - `ui-design-principles/references/quick-rules.md`: the AI-tell line names the seven.
