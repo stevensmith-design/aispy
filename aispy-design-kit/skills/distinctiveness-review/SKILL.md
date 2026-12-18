@@ -44,7 +44,7 @@ not have is NOT ASSESSABLE, never CLEAR.
 After that first-pass judgement, take the machine findings from `/design-review` if available or run
 them (`<ui-design-review-path>` resolves as in that skill):
 
-``the full kit's `findings` step (see `plugin-mode.md`)``
+> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
 - A rule owned by `detect`, `browser`, `scan` or `tokens` in `scripts/detect/registry.tsv` is
   **not re-judged** here. List its slop findings as evidence; they feed the sameness read. A
@@ -88,7 +88,7 @@ finding that outranks every row. Do not propose a look.
 
 Use the format at the end of `references/gates.md`, then check its shape:
 
-``the full kit's `check-report` step (see `plugin-mode.md`)``
+> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
 It catches skipped gates, verdicts that owe a reason or a question, and an unverified pass
 reported as clean. It cannot tell whether a verdict is right.

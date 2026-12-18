@@ -90,10 +90,9 @@ function noCode(md, f) {
 function transform(md, f = '') {
   for (const [re, to] of REWORD) md = md.replace(re, to);
   md = noCode(md, f);
-  md = inlineCmds(md).replace(/ step \(see `plugin-mode\.md`\)\)/g, ' step, see `plugin-mode.md`)');
   // Fenced shell blocks run scripts this edition doesn't ship.
   md = md.replace(/^([ \t]*)(`{3,})(bash|sh|shell|console)\n[\s\S]*?\n\1\2[ \t]*$/gm, (m, ind) => `${ind}${FULL('this step runs a script that is not part of the plugin edition')}`);
-  return inlineCmds(md);
+  return inlineCmds(md).replace(/ step \(see `plugin-mode\.md`\)\)/g, ' step, see `plugin-mode.md`)');
 }
 
 const SKILLS = [

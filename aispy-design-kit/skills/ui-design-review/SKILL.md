@@ -98,7 +98,7 @@ UX/product hypotheses are handed off, not presented as UI defects.
    compact-control geometry audit. A token-validator PASS or scanner PASS is never visual sign-off.
 3. When `tokens.json` exists, run:
 
-   ``the full kit's `validate-tokens` step (see `plugin-mode.md`)``
+   > **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
    Fold FAILs into Layer 2. The validator checks the pairs the system *declares*; it cannot see
    the pairs the page *composes*, which is where real failures hide — see the rendered checks
@@ -106,7 +106,7 @@ UX/product hypotheses are handed off, not presented as UI defects.
 4. **Run the rendered checks.** These measure what a stylesheet cannot express and a screenshot
    reliably hides. Both are dependency-free (they drive an installed Chrome over CDP):
 
-   ``the full kit's `measure-padding` step (see `plugin-mode.md`)``
+   > **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
    - *padding* — for any container with a bottom-anchored child (pinned actions, a footer row, a
      meta line pushed down by `margin-block-start: auto`). At page zoom 2px and 30px of bottom
@@ -137,7 +137,7 @@ Read `references/code-review.md`. Run the scanner on the requested scope, then p
 consistency sweep because regex cannot judge dynamic styles, token drift, shared-state divergence,
 visible geometry, or aesthetic coherence.
 
-``the full kit's `scan` step (see `plugin-mode.md`)``
+> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
 **Exit codes: 0 = pass · 1 = violations · 2 = could not scan.** A `2` means the target is not a git
 repository, or the `--diff` branch does not resolve — the scanner refuses rather than reporting a
@@ -271,7 +271,7 @@ Never self-edit shared rules based on a single review.
 
 Any scanner change requires a failing fixture before code and the complete suite:
 
-``the full kit's `run` step (see `plugin-mode.md`)``
+> **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
 The qualitative cases in `tests/decision-regressions.md` must also remain satisfied. The
 rulebook is `../ui-design-principles/references/rules.md`, shared with the principles skill.
