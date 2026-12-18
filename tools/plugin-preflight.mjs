@@ -63,13 +63,21 @@ else {
   const others = fs.readdirSync(path.join(dir, '.claude-plugin')).filter((n) => n !== 'plugin.json' && !/\.(png|jpe?g)$/i.test(n));
   if (others.length) err(`.claude-plugin/ holds ${others.join(', ')}`);
 }
-const icon = path.join(dir, '.claude-plugin/icon.png');
-if (!fs.existsSync(icon)) warn('no .claude-plugin/icon.png (square PNG, 512–2048 px, under 2 MB; the first one submitted becomes the listing icon for good)');
+const iconRel = fs.existsSync(mf) ? (JSON.parse(fs.readFileSync(mf, 'utf8')).icon || '').replace(/^\.\//, '') : '';
+const icon = iconRel && path.join(dir, iconRel);
+if (!icon || !fs.existsSync(icon)) warn('no icon: plugin.json "icon" should name a square PNG in .claude-plugin/ (512–2048 px, under 2 MB)');
 else {
   const b = fs.readFileSync(icon); const w = b.readUInt32BE(16); const h = b.readUInt32BE(20);
-  if (w !== h || w < 512 || w > 2048) err(`icon.png is ${w}×${h}: needs square, 512–2048 px`);
-  if (b.length > 2 * 1024 * 1024) err('icon.png over 2 MB');
+  if (w !== h || w < 512 || w > 2048) err(`${iconRel} is ${w}×${h}: needs square, 512–2048 px`);
+  if (b.length > 2 * 1024 * 1024) err(`${iconRel} over 2 MB`);
+  // The directory refuses a new plugin whose text names its icon, and it matches the file's name
+  // loosely: a plain word such as "icon" in a skill counts. The icon's name must appear in no text.
+  const stem = path.basename(iconRel).replace(/\.[^.]+$/, '');
+  const re = new RegExp(`\\b${stem.replace(/[-.]/g, '\\$&')}\\b`, 'i');
+  for (const f of files) if (TEXT.has(path.extname(f).toLowerCase()) && !f.endsWith('plugin.json') && re.test(fs.readFileSync(f, 'utf8'))) err(`${rel(f)} names "${stem}", the icon's file name: the directory counts that as pointing to an image`);
 }
+const imgs = files.filter((f) => IMG.has(path.extname(f).toLowerCase())).map(rel);
+if (imgs.some((i) => i !== iconRel)) err(`images other than the icon: ${imgs.filter((i) => i !== iconRel).join(', ')}`);
 const textBytes = files.filter((f) => !IMG.has(path.extname(f).toLowerCase())).reduce((n, f) => n + fs.statSync(f).size, 0);
 if (textBytes > 500 * 1024) err(`${Math.round(textBytes / 1024)} KiB of text: the limit for an unverified publisher is 500 KiB (images don't count)`);
 if (fs.existsSync(path.join(dir, 'CLAUDE.md'))) warn('CLAUDE.md at the plugin root is not loaded: move what it says into a skill');
