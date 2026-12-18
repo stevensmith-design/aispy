@@ -20,13 +20,14 @@ Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 - `node scripts/checks/check-deliverable.mjs <file>` for every HTML file in `examples/mareo/` and
   `examples/brolga/`.
 - All six `skills/design-kit/*/tests/run.sh`, when anything under `skills/design-kit/` changed.
-- `node tools/build-plugin.mjs --check`. If it says `aispy-review/` or `aispy-design-kit/` is out
-  of date, run `node tools/build-plugin.mjs` and commit the result with your change. The two
-  folders are the plugin-directory edition, generated from `skills/`, `examples/` and
-  `tools/plugin-overlay*/`: never edit them by hand. Each must stay under the directory's 500 KiB of
-  text; the build stops if one doesn't. If `aispy-review` goes over, trim the example documents
-  (`EXAMPLES` in the build) before anything under `skills/`. After a rebuild, also run `node tools/plugin-preflight.mjs
-  <folder>` and `claude plugin validate ./<folder>` for each.
+- `node tools/build-plugin.mjs --check`. If it says `aispy-review/` is out of date, run
+  `node tools/build-plugin.mjs` and commit the result with your change. The folder is the
+  plugin-directory edition, generated from `skills/`, `examples/` and `tools/plugin-overlay/`:
+  never edit it by hand. It must stay under the directory's 500 KiB of text; the build stops if it
+  doesn't. If it goes over, trim the example documents (`EXAMPLES` in the build) before anything
+  under `skills/`. After a rebuild, also run `node tools/plugin-preflight.mjs aispy-review` and
+  `claude plugin validate ./aispy-review`. Its design skills come from the Agentic Design Kit's
+  `agentic-design-standards` plugin, built in that kit's repository.
 
 ## Changes must not make reviews worse
 

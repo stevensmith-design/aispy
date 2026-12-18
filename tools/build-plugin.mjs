@@ -1,25 +1,25 @@
-// Build the plugin-directory edition of AIspy from the kit in this repository, as two plugins:
-//   aispy-review/      the review workflow (product-review, review-scoping, ia-review), a chosen
-//                      set of example documents, and a dependency on aispy-design-kit
-//   aispy-design-kit/  the design-kit skills the review calls (the design standards)
-// Two plugins because the directory takes at most 500 KiB of text per plugin from an unverified
-// publisher, and the whole edition is over that.
-// Usage: node tools/build-plugin.mjs            rebuild both folders
-//        node tools/build-plugin.mjs --check    exit 1 if either is out of date (tracked files only)
+// Build the plugin-directory edition of AIspy from the kit in this repository: aispy-review/, the
+// review workflow (product-review, review-scoping, ia-review) and a chosen set of example documents.
+// The design-kit skills the review calls (its design standards) come from a separate plugin,
+// agentic-design-standards, built in the Agentic Design Kit's own repository; aispy-review needs it
+// installed too. The directory takes at most 500 KiB of text per plugin from an unverified publisher, one
+// submission per repository, and no "dependencies" in plugin.json, so the link is the check at the
+// start of plugin-mode.md: it stops and says to install the design plugin if its skills are missing.
+// Usage: node tools/build-plugin.mjs            rebuild aispy-review/
+//        node tools/build-plugin.mjs --check    exit 1 if it is out of date (tracked files only)
 //
 // The root of this repository is the full kit (plugin "aispy", with scripts). The plugin
 // directory accepts only Markdown, text, JSON, YAML and images from unverified publishers, so its
 // edition is generated from the kit's tracked files (and new, not ignored ones) and committed:
-//   - skills: every .md (tests, evals, scripts and fixtures left out); design-kit skills flattened
-//     into skills/<name>/; script steps replaced by a pointer to plugin-mode.md
+//   - skills: every .md (tests, evals, scripts and fixtures left out); of the design-kit skills only
+//     ia-review, flattened into skills/ia-review/; script steps replaced by a pointer to plugin-mode.md
 //   - templates: each .html/.css/.js becomes <file>.md with the exact source in one fenced block
 //   - examples: only the documents in EXAMPLES, each as <doc>.html.md with its embedded images,
 //     CSS and scripts removed (they are the templates). No images: templates/layout-spec.md (from
 //     the overlay) describes how the documents look
 //   - tools/plugin-overlay/: aispy-review's own files (plugin-mode.md, the checklist, README,
 //     privacy note, icon) and its plugin.json fields (_manifest.json)
-//   - tools/plugin-overlay-design-kit/: the same for aispy-design-kit
-// Edit the kit or the overlays, never the two plugin folders, which are rebuilt from scratch.
+// Edit the kit or the overlay, never aispy-review/, which is rebuilt from scratch.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,14 +28,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const overlay = path.join(root, 'tools/plugin-overlay');
-const overlayKit = path.join(root, 'tools/plugin-overlay-design-kit');
 const target = path.join(root, 'aispy-review');
-const targetKit = path.join(root, 'aispy-design-kit');
 const check = process.argv.includes('--check');
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-review-'));
-const outKit = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-design-kit-'));
-// The design-kit skills that go to aispy-design-kit (ia-review stays with the review: it is one of
-// its lenses, and the design kit has no room for it under the size limit).
+// The design-kit skills come from the Agentic Design Kit's directory plugin, which must be installed
+// too; they are left out of this edition. ia-review stays: it is one of the review's lenses, and the
+// design plugin doesn't carry it.
+const DESIGN_PLUGIN = 'agentic-design-standards';
 const KIT_SKILLS = ['ui-design-principles', 'ui-design-review', 'ui-design-system', 'design-refine', 'distinctiveness-review', 'design-build'];
 // The examples this edition carries (the full set is over the size limit): Brolga's review pages,
 // the standard for how the index, report and IA analysis look and read, and Mareo's mock, the
@@ -50,7 +49,7 @@ const TEXT_LIMIT = 500 * 1024;
 // 1. The kit's files (tracked, plus new files git doesn't ignore; --check uses tracked files only), in a temporary folder.
 const src = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-src-'));
 const listed = execFileSync('git', ['-C', root, 'ls-files', '-z', '--cached', ...(check ? [] : ['--others', '--exclude-standard'])], { encoding: 'utf8' })
-  .split('\0').filter((f) => f && !/^(aispy-review|aispy-design-kit|tools)\//.test(f) && fs.existsSync(path.join(root, f)));
+  .split('\0').filter((f) => f && !/^(aispy-review|tools)\//.test(f) && fs.existsSync(path.join(root, f)));
 for (const f of listed) { fs.mkdirSync(path.dirname(path.join(src, f)), { recursive: true }); fs.copyFileSync(path.join(root, f), path.join(src, f)); }
 const S = (...p) => path.join(src, ...p);
 const O = (...p) => path.join(out, ...p);
@@ -150,7 +149,10 @@ const runRules = ((agents.match(/## Running a review\n([\s\S]*?)(?=\n## |$)/) ||
 
 // Design-kit licence and provenance.
 for (const n of ['LICENSE', 'NOTICE', 'PROVENANCE.md']) {
-  if (fs.existsSync(S('skills/design-kit', n))) write(O('notices', `design-kit-${n.replace(/\.md$/, '')}.md`), fs.readFileSync(S('skills/design-kit', n), 'utf8'));
+  if (!fs.existsSync(S('skills/design-kit', n))) continue;
+  const body = fs.readFileSync(S('skills/design-kit', n), 'utf8');
+  // The provenance describes the full kit's bundled copy; in this edition only ia-review is bundled.
+  write(O('notices', `design-kit-${n.replace(/\.md$/, '')}.md`), n === 'PROVENANCE.md' ? body.replace(/^(# .*\n)/, `$1\n> **In this plugin edition** only \`ia-review\` is bundled (in \`skills/ia-review/\`). The other design-kit skills are in the separate \`agentic-design-standards\` plugin.\n`) : body);
 }
 fs.copyFileSync(S('LICENSE'), O('LICENSE'));
 
@@ -224,32 +226,22 @@ if (runRules.length) {
   fs.appendFileSync(O('skills/product-review/plugin-mode.md'), `\n## Run rules\n\nFrom the full kit's agent instructions, which a plugin doesn't load:\n\n${runRules.join('\n')}\n`);
 }
 
-// 5. The design kit goes to its own plugin, with its licence and provenance.
-const K = (...p) => path.join(outKit, ...p);
+// 5. The design kit's other skills are in the design plugin, not this one.
 for (const name of KIT_SKILLS) {
   if (!fs.existsSync(O('skills', name))) throw new Error(`skills/${name} not built: check KIT_SKILLS against skills/design-kit/`);
-  fs.cpSync(O('skills', name), K('skills', name), { recursive: true });
   fs.rmSync(O('skills', name), { recursive: true, force: true });
 }
-for (const n of ['LICENSE', 'NOTICE', 'PROVENANCE.md']) {
-  if (fs.existsSync(S('skills/design-kit', n))) write(K(n === 'LICENSE' ? 'LICENSE' : n.replace(/(\.md)?$/, '.md')), fs.readFileSync(S('skills/design-kit', n), 'utf8'));
-}
-for (const f of walk(overlayKit)) {
-  const rel = path.relative(overlayKit, f);
-  if (path.basename(rel).startsWith('_') || path.basename(rel) === '.DS_Store') continue;
-  write(K(rel), fs.readFileSync(f));
-}
 
-// Bare paths from this plugin's skills into a design-kit skill's folder name the other plugin.
+// Bare paths from this plugin's skills into a design-kit skill's folder name the design plugin.
 const kitPath = new RegExp(`\`(${KIT_SKILLS.join('|')})/((?:references|templates)/[^\`]+)\``, 'g');
 for (const f of walk(O('skills')).filter((x) => x.endsWith('.md'))) {
   const t = fs.readFileSync(f, 'utf8');
-  const u = t.replace(kitPath, (m, skill, rest) => `\`${rest}\` in the \`aispy-design-kit:${skill}\` skill`);
+  const u = t.replace(kitPath, (m, skill, rest) => `\`${rest}\` in the \`${DESIGN_PLUGIN}:${skill}\` skill`);
   if (u !== t) fs.writeFileSync(f, u);
 }
 
-// 6. plugin.json for each: the kit's fields this edition uses, then the plugin's own from its
-// _manifest.json (name, displayName, version, homepage, keywords, icon, links, dependencies).
+// 6. plugin.json: the kit's fields this edition uses, then the plugin's own from its
+// _manifest.json (name, displayName, version, homepage, keywords, icon, links).
 const kit = JSON.parse(fs.readFileSync(S('.claude-plugin/plugin.json'), 'utf8'));
 const cmp = (a, b) => a.split('.').map(Number).reduce((r, x, i) => r || x - Number(b.split('.')[i]), 0);
 function manifestFor(dir, ov, label) {
@@ -262,13 +254,14 @@ function manifestFor(dir, ov, label) {
   return m;
 }
 const manifest = manifestFor(out, overlay, 'aispy-review');
-const manifestKit = manifestFor(outKit, overlayKit, 'aispy-design-kit');
-if (!(manifest.dependencies || []).some((d) => (d.name || d) === manifestKit.name)) throw new Error(`aispy-review's plugin.json must list ${manifestKit.name} under "dependencies"`);
+if (manifest.dependencies) throw new Error('aispy-review\'s plugin.json has "dependencies": the directory accepts them only from Verified organizations (LOCAL_CODE_DEPENDENCY)');
+if (!fs.readFileSync(O('skills/product-review/plugin-mode.md'), 'utf8').includes(`${DESIGN_PLUGIN}:ui-design-review`)) throw new Error(`plugin-mode.md must check for the ${DESIGN_PLUGIN} skills before intake`);
+for (const f of walk(out)) if (/\.(md|json)$/.test(f) && fs.readFileSync(f, 'utf8').includes('aispy-design-kit')) throw new Error(`${path.relative(out, f)} still names aispy-design-kit: the design plugin is ${DESIGN_PLUGIN}`);
 
 // 7. Limits: the only image is the icon plugin.json names (a file name no text uses: the directory
 // counts any text that names it, even as a plain word, as pointing to an image), and each plugin's text stays under the directory's limit.
 const IMG = /\.(png|jpe?g|gif|webp|svg|ico)$/i;
-for (const [dir, label] of [[out, 'aispy-review'], [outKit, 'aispy-design-kit']]) {
+for (const [dir, label] of [[out, 'aispy-review']]) {
   const files = walk(dir);
   const images = files.filter((f) => IMG.test(f)).map((f) => path.relative(dir, f));
   const iconPath = JSON.parse(fs.readFileSync(path.join(dir, '.claude-plugin/plugin.json'), 'utf8')).icon?.replace(/^\.\//, '');
@@ -279,7 +272,7 @@ for (const [dir, label] of [[out, 'aispy-review'], [outKit, 'aispy-design-kit']]
 }
 fs.rmSync(src, { recursive: true, force: true });
 
-const pairs = [[target, out], [targetKit, outKit]];
+const pairs = [[target, out]];
 if (check) {
   let stale = false;
   for (const [t, o] of pairs) {
@@ -289,8 +282,8 @@ if (check) {
     if (diff) { stale = true; console.log(diff.split('\n').slice(0, 40).join('\n')); console.log(`✗ ${path.basename(t)}/ is out of date`); }
   }
   if (stale) { console.log('Run node tools/build-plugin.mjs'); process.exit(1); }
-  console.log('✓ aispy-review/ and aispy-design-kit/ are up to date');
+  console.log('✓ aispy-review/ is up to date');
 } else {
   for (const [t, o] of pairs) { fs.rmSync(t, { recursive: true, force: true }); fs.cpSync(o, t, { recursive: true }); fs.rmSync(o, { recursive: true, force: true }); }
-  console.log(`Built aispy-review/ (${manifest.version}) and aispy-design-kit/ (${manifestKit.version}) from AIspy ${kit.version}.`);
+  console.log(`Built aispy-review/ (${manifest.version}) from AIspy ${kit.version} (it needs the ${DESIGN_PLUGIN} plugin installed too).`);
 }

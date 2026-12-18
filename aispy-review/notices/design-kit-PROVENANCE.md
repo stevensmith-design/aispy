@@ -1,5 +1,7 @@
 # Design kit: provenance
 
+> **In this plugin edition** only `ia-review` is bundled (in `skills/ia-review/`). The other design-kit skills are in the separate `agentic-design-standards` plugin.
+
 The six skills in this folder are a copy of skills from the **Agentic Design Kit**, bundled so the
 pack runs from a single install. `product-review` calls them by name.
 

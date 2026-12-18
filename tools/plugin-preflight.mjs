@@ -1,7 +1,7 @@
 // Local pre-check of the plugin folder against the plugin directory's rules for an unverified
 // publisher, as the validator reported them. It catches the mechanical ones before submitting;
 // the directory's validator is still the authority.
-// Usage: node tools/plugin-preflight.mjs [aispy-review | aispy-design-kit]
+// Usage: node tools/plugin-preflight.mjs [plugin folder, default aispy-review]
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -62,6 +62,7 @@ const mf = path.join(dir, '.claude-plugin/plugin.json');
 if (!fs.existsSync(mf)) err('.claude-plugin/plugin.json missing');
 else {
   const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
+  if (m.dependencies) err('plugin.json: "dependencies" is accepted only from Verified organizations (LOCAL_CODE_DEPENDENCY): remove it');
   for (const k of Object.keys(m)) if (!PLUGIN_FIELDS.has(k)) err(`plugin.json: field "${k}" not on the allowed list`);
   const others = fs.readdirSync(path.join(dir, '.claude-plugin')).filter((n) => n !== 'plugin.json' && !/\.(png|jpe?g)$/i.test(n));
   if (others.length) err(`.claude-plugin/ holds ${others.join(', ')}`);

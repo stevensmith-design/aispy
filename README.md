@@ -261,10 +261,10 @@ scripts/              helpers the workflow runs (capture and evidence crops, bui
 examples/mareo/       the reference review recreated on a fictional store (standard for argument, evidence and the mock)
 examples/brolga/      a complete multi-page example run (standard for layout and page design)
 docs/how-to-use.md    inputs by product type, and what to expect
-aispy-review/         the plugin-directory edition (Markdown only), generated: don't edit
-aispy-design-kit/     its second plugin, the design skills aispy-review needs, generated: don't edit
-tools/                build-plugin.mjs (builds both from the kit), plugin-overlay*/ (each
-                      plugin's own files), plugin-preflight.mjs (the directory's rules, checked locally)
+aispy-review/         the plugin-directory edition (Markdown only), generated: don't edit. Its design
+                      skills come from the Agentic Design Kit's plugin, agentic-design-standards
+tools/                build-plugin.mjs (builds it from the kit), plugin-overlay/ (the plugin's own
+                      files), plugin-preflight.mjs (the directory's rules, checked locally)
 ```
 
 ## How AIspy is designed

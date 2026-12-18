@@ -1,7 +1,7 @@
 {
   "name": "aispy-review",
   "displayName": "AIspy: AI UX, UI and IA review",
-  "version": "0.8.16",
+  "version": "0.8.17",
   "description": "UX/UI/IA review of a live website or app, with an optional market-localisation layer: review report, IA analysis, current-vs-proposed mock and index page, styled in the product's own design system.",
   "author": {
     "name": "Steven Smith",
@@ -23,8 +23,5 @@
   "icon": "./.claude-plugin/aispy-mark.png",
   "supportUrl": "https://github.com/stevensmith-design/aispy-product-design-review/issues",
   "documentationUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/README.md",
-  "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/PRIVACY.md",
-  "dependencies": [
-    "aispy-design-kit"
-  ]
+  "privacyPolicyUrl": "https://github.com/stevensmith-design/aispy-product-design-review/blob/main/aispy-review/PRIVACY.md"
 }

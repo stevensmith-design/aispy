@@ -8,13 +8,14 @@ researches the market and benchmarks, runs three independent review lenses, and 
 report, an IA analysis, a current-vs-proposed mock of the key screen and an index page, all styled
 in the reviewed product's own design system.
 
-This is the plugin-directory edition, in Markdown only. It comes as two plugins:
+This is the plugin-directory edition, in Markdown only. It works with two plugins:
 
 - **aispy-review** (this one): the review workflow, scoping, the IA review, the templates and the
   reference examples.
-- **aispy-design-kit**: the design skills the review calls, which hold its design standards.
-  Installing aispy-review installs it too; if it's missing, the review says so and stops. In
-  claude.ai, enable both.
+- **agentic-design-standards** (Agentic Design Kit: design standards and reviews): the design
+  skills the review calls, which hold its design standards. **Install it too**, from the plugin
+  directory; if it's missing, the review says so and stops before it starts. In claude.ai, enable
+  both.
 
 It needs a browser tool that can set the viewport, run JavaScript in the page and take screenshots.
 
@@ -44,7 +45,7 @@ index page and the final package.
 
 ## Troubleshooting
 
-- **It says it needs the design kit.** Install or enable the `aispy-design-kit` plugin, then ask
+- **It says it needs the design kit.** Install or enable the `agentic-design-standards` plugin, then ask
   again.
 - **It stops at the setup check.** A review needs a browser tool that can set the viewport, run
   JavaScript in the page and save screenshots (for example Claude in Chrome or a Playwright MCP
