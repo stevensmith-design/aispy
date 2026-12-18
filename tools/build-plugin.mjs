@@ -32,7 +32,7 @@ const target = path.join(root, 'aispy-review');
 const check = process.argv.includes('--check');
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'aispy-review-'));
 // The design-kit skills come from the Agentic Design Kit's directory plugin, which must be installed
-// on; they are left out of this edition. ia-review stays: it is one of the review's lenses, and the
+// too; they are left out of this edition. ia-review stays: it is one of the review's lenses, and the
 // design plugin doesn't carry it.
 const DESIGN_PLUGIN = 'agentic-design-standards';
 const KIT_SKILLS = ['ui-design-principles', 'ui-design-review', 'ui-design-system', 'design-refine', 'distinctiveness-review', 'design-build'];
